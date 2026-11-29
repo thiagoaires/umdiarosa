@@ -40,18 +40,20 @@ function iniciarCopiarPix() {
       const texto = chave.textContent.trim();
       try {
         await navigator.clipboard.writeText(texto);
-        aviso.textContent = "Chave copiada. Agora é só colar no app do seu banco.";
-      } catch {
+        anunciar(aviso, "Chave copiada. Agora é só colar no app do seu banco.");
+      } catch (erro) {
         window.getSelection().selectAllChildren(chave);
-        aviso.textContent = "Não deu para copiar sozinho. A chave ficou selecionada: copie e cole no app do seu banco.";
+        anunciar(aviso, "Não deu para copiar sozinho. A chave ficou selecionada: copie e cole no app do seu banco.");
       }
     });
   });
 }
 
-function mostrarAviso(elemento, tipo, mensagem) {
+// Esvazia e preenche de novo, para o leitor de tela anunciar mesmo uma mensagem repetida.
+function anunciar(elemento, mensagem, tipo = "") {
+  elemento.textContent = "";
   elemento.dataset.tipo = tipo;
-  elemento.textContent = mensagem;
+  setTimeout(() => { elemento.textContent = mensagem; }, 100);
 }
 
 function iniciarFormularios() {
@@ -63,7 +65,7 @@ function iniciarFormularios() {
       evento.preventDefault();
 
       if (form.elements.access_key.value === CHAVE_PLACEHOLDER) {
-        mostrarAviso(aviso, "erro", `O formulário ainda não está ativo. Escreva para ${EMAIL}.`);
+        anunciar(aviso, `O formulário ainda não está ativo. Escreva para ${EMAIL}.`, "erro");
         return;
       }
 
@@ -81,12 +83,12 @@ function iniciarFormularios() {
         const dados = await resposta.json().catch(() => ({}));
         if (!resposta.ok || !dados.success) throw new Error("servico");
         form.reset();
-        mostrarAviso(aviso, "ok", "Recebemos sua mensagem. Obrigada! Vamos responder pelo e-mail que você informou.");
+        anunciar(aviso, "Recebemos sua mensagem. Obrigada! Vamos responder pelo e-mail que você informou.", "ok");
       } catch (erro) {
         const motivo = erro instanceof TypeError
           ? "A mensagem não foi enviada porque a conexão com a internet falhou."
           : "A mensagem não foi enviada por um erro no serviço de formulários.";
-        mostrarAviso(aviso, "erro", `${motivo} Tente de novo ou escreva para ${EMAIL}.`);
+        anunciar(aviso, `${motivo} Tente de novo ou escreva para ${EMAIL}.`, "erro");
       } finally {
         botao.disabled = false;
         botao.textContent = textoDoBotao;

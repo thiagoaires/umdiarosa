@@ -77,6 +77,7 @@ p, ul, figure { margin: 0; }
 a { color: var(--magenta); text-underline-offset: 0.18em; }
 a:hover { color: var(--magenta-escuro); }
 :focus-visible { outline: 3px solid var(--vinho); outline-offset: 3px; border-radius: 4px; }
+.rodape :focus-visible, .secao--escura .texto :focus-visible { outline-color: var(--sobre-escuro); }
 strong { font-weight: 600; }
 a[href^="mailto:"] { overflow-wrap: anywhere; }
 /* Itens de grade podem encolher abaixo do conteúdo (evita rolagem lateral no celular). */
@@ -182,8 +183,13 @@ input.escondido { display: none; }
     font-size: 1.0625rem;
   }
 }
-@media (max-width: 419px) {
+@media (max-width: 499px) {
   .topo__apoiar { display: none; }
+}
+@media (max-width: 379px) {
+  .curto-esconde { display: none; }
+  .marca { font-size: 1rem; }
+  .topo__linha { column-gap: 1rem; }
 }
 
 /* Início */
@@ -360,7 +366,8 @@ input.escondido { display: none; }
   -webkit-user-select: all;
   user-select: all;
 }
-.pix__aviso:empty { display: none; }
+/* Avisos ficam sempre renderizados (leitores de tela) e somem só visualmente quando vazios. */
+.pix__aviso:empty { margin-top: -0.75rem; }
 .pix__aviso { font-weight: 600; color: var(--verde); }
 
 /* Formulários */
@@ -401,8 +408,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   box-shadow: 0 0 0 3px rgb(194 24 91 / 0.25);
 }
 .form__nota { font-size: 0.9375rem; }
-.form__aviso:empty { display: none; }
-.form__aviso {
+.form__aviso:empty { margin-top: -1.125rem; }
+.form__aviso:not(:empty) {
   padding: 0.75rem 1rem;
   border-left: 4px solid var(--magenta);
   border-radius: var(--raio-campo);
