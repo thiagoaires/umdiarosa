@@ -19,7 +19,7 @@ Como borrar rostos: `scripts/borrar_rostos.py` (comandos `marcar` e `borrar`, ex
 
 As fotos com rosto sem borrar ficaram públicas entre 15:55 e 16:43 de 29/11/2026. Em 29/11 o histórico foi reescrito (`git filter-branch`, com autorização do Thiago) e enviado à força, e os artefatos de publicação com essas fotos foram apagados. Os commits antigos (`bea6515`, `66770c3`, `b754a07`, `720d208`, `3279ea9`) ainda podem ser abertos pelo endereço exato até o suporte do GitHub limpá-los ou o repositório ser recriado.
 
-Ainda falta: legendas dos vídeos, tirar a faixa de prévia, levar o visual para um CSS só (página inicial e privacidade) e devolver os formulários e o menu do celular.
+Ainda falta: tirar a faixa de prévia, levar o visual para um CSS só (página inicial e privacidade) e devolver os formulários e o menu do celular.
 
 ## Regras
 
@@ -62,7 +62,7 @@ Toda `<img>` leva `alt` descrevendo a cena, `width` e `height` reais e `loading=
 
 **Balanço do mês:** salvar como `site/assets/balancos/AAAA-MM.jpg` com o `preparar_foto.py`. Usar a estrutura do comentário BALANÇO: a imagem do mês mais recente em destaque, com `alt` transcrevendo os números principais (o que entrou e como foi usado), e o mês anterior passando para a lista "Meses anteriores".
 
-**Vídeos (seção `#por-que-nasceu`):** ficam no próprio site, em `site/assets/videos/`, com `preload="none"` e capa em `site/assets/fotos/video-NOME.jpg`. O vídeo de iPhone guarda a localização: converter sempre com `ffmpeg -i ORIGINAL.MOV -map 0:v:0 -map 0:a:0 -map_metadata -1 -map_chapters -1 -vf scale=540:960 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -ac 1 -movflags +faststart site/assets/videos/NOME.mp4` (o verificador recusa vídeo com localização). Hoje: Tainara Oliveira (IMG_5280), Carol Barbosa (IMG_5276) e Leidy Aquino (IMG_5278). Legendas ainda não existem.
+**Vídeos (seção `#por-que-nasceu`):** ficam no próprio site, em `site/assets/videos/`, com `preload="none"` e capa em `site/assets/fotos/video-NOME.jpg`. O vídeo de iPhone guarda a localização: converter sempre com `ffmpeg -i ORIGINAL.MOV -map 0:v:0 -map 0:a:0 -map_metadata -1 -map_chapters -1 -vf scale=540:960 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -ac 1 -movflags +faststart site/assets/videos/NOME.mp4` (o verificador recusa vídeo com localização). Hoje: Tainara Oliveira (IMG_5280), Carol Barbosa (IMG_5276) e Leidy Aquino (IMG_5278). Legendas em `NOME.vtt`, ligadas por `<track kind="captions" default>`: geradas com o whisper.cpp (`whisper-cli -m ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin -f AUDIO.wav -l pt -ovtt -ml 48 -sow`, áudio em WAV 16 kHz mono) e revisadas à mão. O modelo costuma inventar um crédito de legenda no silêncio do fim: conferir sempre a última legenda.
 
 **Logos de parceiros:** em `site/assets/parceiros/`, listados no ponto marcado LOGOS da seção `#parceiros`, cada um com `alt` igual ao nome da empresa.
 
