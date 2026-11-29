@@ -6,6 +6,16 @@ Site estático do projeto social Elas Merecem um Dia Rosa. A idealizadora manda 
 - Endereço provisório: https://www.thiagoaires.com/umdiarosa/ — o domínio `umdiarosa.com.br` ainda não foi registrado.
 - Desenho aprovado: `docs/superpowers/specs/2026-11-29-site-design.md`. Direção visual: `design-landing-page.md`.
 
+## Situação em 29/11/2026: prévia no ar
+
+A página inicial publicada é uma **prévia para a idealizadora revisar** (visual "A com as seções da B", escolhido pelo Thiago no visual companion; maquetes em `.superpowers/brainstorm/`). Ela tem o CSS dentro do próprio `index.html` (o `styles.css` continua servindo só a `privacidade.html`), uma faixa de prévia no topo e a seção `#perguntas` no fim. Os formulários de voluntário e de parceiro saíram da página inicial nesta prévia; a versão anterior completa está no commit `8d0ccad`.
+
+O Thiago autorizou publicar as fotos com rosto de participantes antes da resposta sobre autorização de imagem, assumindo o risco. Quando a idealizadora responder:
+- trocar ou borrar as fotos não autorizadas (e lembrar que elas continuam no histórico do git);
+- decidir os vídeos e o lema (três ou quatro palavras);
+- tirar a faixa de prévia e a seção `#perguntas`;
+- levar o visual para um CSS só (página inicial e privacidade) e devolver os formulários e o menu do celular.
+
 ## Regras
 
 - Nunca inventar números, datas, nomes de parceiros, depoimentos ou histórias. Texto que não veio da idealizadora entra como rascunho, marcado com `<!-- RASCUNHO: revisar -->`.
