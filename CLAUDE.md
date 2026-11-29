@@ -6,9 +6,9 @@ Site estático do projeto social Elas Merecem um Dia Rosa. A idealizadora manda 
 - Endereço provisório: https://www.thiagoaires.com/umdiarosa/ — o domínio `umdiarosa.com.br` ainda não foi registrado.
 - Desenho aprovado: `docs/superpowers/specs/2026-11-29-site-design.md`. Direção visual: `design-landing-page.md`.
 
-## Situação em 29/11/2026: prévia no ar
+## Situação em 29/11/2026: versão final no ar (endereço provisório)
 
-A página inicial publicada é uma **prévia para a idealizadora revisar** (visual "A com as seções da B", escolhido pelo Thiago no visual companion; maquetes em `.superpowers/brainstorm/`). Ela tem o CSS dentro do próprio `index.html` (o `styles.css` continua servindo só a `privacidade.html`), uma faixa de prévia no topo e a seção `#perguntas` no fim. Os formulários de voluntário e de parceiro saíram da página inicial nesta prévia; a versão anterior completa está no commit `8d0ccad`.
+Visual "A com as seções da B", escolhido pelo Thiago no visual companion (maquetes em `.superpowers/brainstorm/`). Todo o CSS fica em `site/styles.css`, usado pelas duas páginas. Seções da página inicial: `#inicio`, Ela cuida de tantos universos, `#nossa-historia` (relato tirado dos vídeos), `#por-que-nasceu` (vídeos), `#o-projeto`, `#nossas-acoes` (inclui o próximo evento, "Elas Merecem Celebrar"), `#prestacao-de-contas`, `#como-ajudar` (PIX, Doe produtos, formulário de voluntário), `#parceiros` (convite e formulário `#proposta`) e `#contato` (rodapé). O menu do celular abre pelo botão "Menu" (`script.js`).
 
 Respostas da idealizadora (29/11/2026):
 - **Fotos:** nenhuma pessoa além da Tainara e da Carol tem autorização de uso de imagem. Todo rosto de participante ou de terceiro (inclusive funcionários de empresas parceiras) é borrado antes de publicar. Ela vai começar a colher o termo de autorização no próximo encontro e talvez consiga algumas da ação anterior.
@@ -19,7 +19,7 @@ Como borrar rostos: `scripts/borrar_rostos.py` (comandos `marcar` e `borrar`, ex
 
 As fotos com rosto sem borrar ficaram públicas entre 15:55 e 16:43 de 29/11/2026. Em 29/11 o histórico foi reescrito (`git filter-branch`, com autorização do Thiago) e enviado à força, e os artefatos de publicação com essas fotos foram apagados. Os commits antigos (`bea6515`, `66770c3`, `b754a07`, `720d208`, `3279ea9`) ainda podem ser abertos pelo endereço exato até o suporte do GitHub limpá-los ou o repositório ser recriado.
 
-Ainda falta: tirar a faixa de prévia, levar o visual para um CSS só (página inicial e privacidade) e devolver os formulários e o menu do celular.
+Ainda falta: chave do Web3Forms (os formulários avisam que não estão ativos), confirmar com a idealizadora a lista de doações do "Elas Merecem Celebrar" (tirada da conversa dela com o ChatGPT) e o primeiro balanço do mês.
 
 ## Regras
 

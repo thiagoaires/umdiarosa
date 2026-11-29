@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <title>Imagem de compartilhamento</title>
-  <!-- Gera site/assets/og.jpg (1200x630). Servir a raiz do repositório e capturar esta página em 1200x630. -->
-  <link rel="stylesheet" href="../site/styles.css">
+  <!-- Gera site/assets/og.jpg (1200x630). Servir a raiz do repositório, capturar esta página em 1200x630
+       e passar o resultado pelo scripts/preparar_foto.py. Não depende do styles.css do site. -->
   <style>
+    @font-face { font-family: "Hanken Grotesk"; src: url("../site/assets/fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 400 700; }
+    @font-face { font-family: "Parisienne"; src: url("../site/assets/fonts/parisienne.woff2") format("woff2"); }
     html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
     .og {
       width: 1200px;
@@ -15,19 +17,18 @@
       justify-items: center;
       gap: 14px;
       text-align: center;
-      background: var(--rosa-fundo) url("../site/assets/aquarela.svg") center / cover no-repeat;
+      background: #fdeef2 url("aquarela.svg") center / cover no-repeat;
     }
     .og .logo { width: 330px; mix-blend-mode: multiply; }
-    .og .coracao path { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
-    .og h1 { font-size: 96px; line-height: 1; letter-spacing: -0.015em; max-width: none; }
-    .og .inicio__palavras { font-size: 50px; }
-    .og p { font-size: 26px; color: var(--tinta); }
+    .og ul { display: flex; gap: 0 .55em; margin: 0; padding: 0; list-style: none; font-family: "Parisienne", cursive; font-size: 50px; line-height: 1.25; color: #c2185b; }
+    .og li + li::before { content: "–"; margin-right: .55em; font-size: .6em; vertical-align: .2em; color: #e9a3b9; }
+    .og p { margin: 0; font: 400 26px/1.4 "Hanken Grotesk", sans-serif; color: #651035; }
   </style>
 </head>
 <body>
   <div class="og">
     <img class="logo" src="../site/assets/marca/logo.jpg" alt="">
-    <ul class="inicio__palavras"><li>Cuidar</li><li>Conectar</li><li>Inspirar</li></ul>
+    <ul><li>Cuidar</li><li>Conectar</li><li>Inspirar</li></ul>
     <p>Projeto social de acolhimento e cuidado para mulheres</p>
   </div>
 </body>

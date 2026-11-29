@@ -7,7 +7,7 @@
   <meta name="description" content="Projeto social de acolhimento, cuidado, autoestima e celebração para mulheres. Apoie com PIX, doação de produtos, voluntariado ou parceria.">
   <!-- Enquanto o site estiver no endereço provisório, fica fora do Google. Tirar quando o umdiarosa.com.br estiver no ar. -->
   <meta name="robots" content="noindex, noimageindex">
-  <meta name="theme-color" content="#fdeef2">
+  <meta name="theme-color" content="#fde6ee">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Elas Merecem um Dia Rosa">
@@ -21,173 +21,26 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <style>
-@font-face{font-family:"Fraunces";src:url("assets/fonts/fraunces.woff2") format("woff2");font-weight:300 500;font-display:swap}
-@font-face{font-family:"Hanken Grotesk";src:url("assets/fonts/hanken-grotesk.woff2") format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:"Parisienne";src:url("assets/fonts/parisienne.woff2") format("woff2");font-weight:400;font-display:swap}
-
-:root{--mag:#d0145f;--mag2:#b0104f;--vinho:#7d0f3f;--rosa:#fde6ee;--rosa2:#fbd3e0;--txt:#5a1332;--sombra:0 20px 50px -28px rgba(125,15,63,.45)}
-*{box-sizing:border-box}body{margin:0;font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif;color:var(--txt);background:#fff}
-img{display:block;max-width:100%}h1,h2,h3,p,figure,blockquote{margin:0}
-.c{max-width:1160px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.script{font-family:"Parisienne","Brush Script MT",cursive;color:var(--mag);-webkit-text-stroke:.9px currentColor;font-weight:400}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--mag);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 20px -8px rgba(208,20,95,.6)}
-.btn.o{background:#fff;color:var(--mag);border:2px solid var(--mag);box-shadow:none}
-.rot{display:block;letter-spacing:.25em;font-size:13px;color:var(--mag2);margin-bottom:6px}
-.sec-t{text-align:center;margin-bottom:40px}
-.sec-t h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:40px;color:var(--vinho);line-height:1.15}
-.sec-t p{max-width:34em;margin:10px auto 0}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #f6cfdc}
-.top .c{display:flex;align-items:center;gap:22px;min-height:76px}
-.top img{height:46px;width:auto;mix-blend-mode:multiply}
-.top nav{display:flex;gap:18px;margin-left:auto;font-size:14.5px;color:var(--vinho)}
-.top .btn{min-height:42px;padding:0 18px;font-size:15px}
-/* abertura (A) */
-.hero{background:radial-gradient(60% 80% at 85% 10%,#fbc4d7 0,transparent 60%),radial-gradient(50% 60% at 0 100%,#fcd5e2 0,transparent 60%),linear-gradient(#fff5f8,#fde6ee);padding:56px 0 70px;overflow:hidden}
-.hero .c{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
-.hero .logo{width:min(340px,90%);mix-blend-mode:multiply;margin-bottom:22px}
-.hero h1{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:52px;line-height:1.08;color:var(--vinho)}
-.hero h1 .script{font-size:1.35em;line-height:.8}
-.hero p{margin:18px 0 26px;font-size:19px;max-width:30em}
-.hero .b{display:flex;gap:12px;flex-wrap:wrap}
-.hero figure{position:relative}
-.hero figure img{border-radius:28px;box-shadow:0 30px 60px -30px rgba(125,15,63,.5);aspect-ratio:4/5;object-fit:cover;width:100%}
-.hero figure .tag{position:absolute;left:-18px;bottom:28px;background:#fff;border-radius:18px;padding:12px 18px;box-shadow:0 12px 30px -12px rgba(125,15,63,.35);font-size:14px}
-.hero figure .tag b{display:block;font-family:"Fraunces",Georgia,serif;font-size:19px;color:var(--vinho)}
-/* universos (A) */
-.uni{padding:80px 0;text-align:center}
-.uni h2{display:inline-block;font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:40px;color:#fff;background:linear-gradient(90deg,#e64c86,#c8125a);border-radius:999px;padding:6px 34px}
-.uni ul{list-style:none;padding:0;margin:42px auto 34px;display:grid;grid-template-columns:repeat(3,1fr);max-width:760px;gap:24px}
-.uni li{font-family:"Fraunces",Georgia,serif;font-size:21px;color:var(--vinho)}
-.uni .ico{width:96px;height:96px;margin:0 auto 12px;border-radius:50%;background:var(--rosa);display:grid;place-items:center}
-.uni .ico svg{width:46px;height:46px;stroke:var(--mag);fill:none;stroke-width:1.8}
-.uni .q{font-family:"Parisienne","Brush Script MT",cursive;-webkit-text-stroke:.9px currentColor;color:var(--vinho);font-size:56px;background:linear-gradient(90deg,transparent,#fbd3e0 15%,#fbd3e0 85%,transparent);padding:0 60px}
-/* nossa história (B no estilo A) */
-.hist{background:linear-gradient(#fde6ee,#fff);padding:84px 0}
-/* vídeos: por que o projeto nasceu */
-.videos{padding:84px 0}
-.lista-videos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.lista-videos figure{margin:0}
-.lista-videos video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:24px;background:#3b0a22;box-shadow:var(--sombra)}
-.lista-videos figcaption{text-align:center;margin-top:12px}
-.lista-videos .script{display:block;font-size:32px;line-height:1.2}
-.lista-videos .dur{font-size:14px}
-@media (max-width:700px){
- .videos{padding:56px 0}
- .lista-videos{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:74%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;gap:14px}
- .lista-videos li{scroll-snap-align:center}
- .lista-videos .script{font-size:27px}
-}
-.hist .c{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
-.hist figure img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 30px 60px -30px rgba(125,15,63,.5)}
-.hist h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:40px;color:var(--vinho)}
-.hist blockquote{margin:20px 0 30px;font-family:"Fraunces",Georgia,serif;font-weight:300;font-size:25px;line-height:1.4;color:var(--vinho)}
-.pessoas{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.pessoa{background:#fff;border:1px solid #fbe0e9;border-radius:22px;padding:18px 18px 20px;text-align:center;box-shadow:var(--sombra)}
-.pessoa .script{display:block;font-size:34px;line-height:1.2}
-.pessoa span:last-child{display:inline-block;margin-top:8px;background:linear-gradient(90deg,#e9407f,#d0145f);color:#fff;border-radius:999px;padding:4px 14px;font-size:13.5px;font-weight:700}
-/* o que fazemos (B no estilo A, com o lema) */
-.faz{padding:84px 0}
-.faz .lema{font-family:"Parisienne","Brush Script MT",cursive;-webkit-text-stroke:1px currentColor;color:var(--mag);font-size:64px;line-height:1.1;display:block;margin:4px 0 6px}
-.faz .g{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.card{background:#fff;border-radius:26px;box-shadow:var(--sombra);overflow:hidden;border:1px solid #fbe0e9}
-.card img{aspect-ratio:3/4;object-fit:cover;width:100%}
-.card div{padding:18px 20px 22px}
-.card h3{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:20px;line-height:1.2;color:var(--vinho);margin-bottom:6px}
-.card p{font-size:15.5px}
-/* nossas ações (B no estilo A) */
-.acoes{background:var(--rosa);padding:84px 0}
-.evento{background:#fff;border-radius:30px;box-shadow:var(--sombra);padding:30px;display:grid;grid-template-columns:200px 1fr;gap:30px;margin-top:24px}
-.evento .d{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:54px;line-height:1;color:var(--mag)}
-.evento .d small{display:block;margin-top:10px;font-family:"Parisienne","Brush Script MT",cursive;font-size:28px;-webkit-text-stroke:.6px currentColor;color:var(--vinho)}
-.evento h3{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:26px;color:var(--vinho)}
-.evento p{margin:4px 0 16px}
-.gal{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.gal img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:16px}
-.gal.q3{grid-template-columns:2fr 1fr 1fr}
-.gal.q3 img{aspect-ratio:auto;height:200px}
-.acoes .nota{text-align:center;margin-top:26px;font-size:14px}
-/* prestação de contas */
-.contas{padding:70px 0}
-.contas .box{max-width:760px;margin:auto;text-align:center;border:2px dashed #f3b6cb;border-radius:30px;padding:34px 30px;background:#fffafc}
-.contas h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:32px;color:var(--vinho);margin-bottom:8px}
-/* fazer parte, parceiros, rodapé (A) */
-.parte{background:linear-gradient(120deg,#fde6ee,#fff 60%);padding:80px 0}
-.parte .c{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
-.parte h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:40px;line-height:1.15;color:var(--vinho)}
-.parte ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
-.parte li{background:#fff;border:1px solid #f6cfdc;border-radius:18px;padding:14px 16px;font-weight:600;color:var(--vinho);font-size:15.5px}
-.pix{background:#fff;border-radius:28px;padding:30px;box-shadow:0 24px 60px -30px rgba(125,15,63,.5);text-align:center}
-.pix .k{margin:14px 0 18px;background:var(--rosa);border-radius:16px;padding:14px;font-weight:700;color:var(--vinho);overflow-wrap:anywhere}
-.parc{padding:80px 0}
-.parc .box{display:grid;grid-template-columns:1fr 1fr;border-radius:32px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -40px rgba(125,15,63,.55)}
-.parc img{height:100%;object-fit:cover}
-.parc .t{padding:44px}
-.parc h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:38px;color:var(--vinho);line-height:1.1;margin-bottom:14px}
-.foot{background:linear-gradient(90deg,#e64c86,#b0104f);color:#fff;padding:48px 0 30px}
-.foot .c{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
-.foot .script{color:#fff;font-size:34px}
-@media (max-width:700px){
- body{font-size:16.5px}.top nav{display:none}.top img{height:38px}.top .c{min-height:64px;justify-content:space-between}
- .hero{padding:28px 0 48px}.hero .c{grid-template-columns:1fr;gap:28px}.hero .logo{width:230px;margin-inline:auto}
- .hero h1{font-size:34px;text-align:center}.hero p{text-align:center;font-size:17px}.hero .b{justify-content:center}.hero figure .tag{left:12px}
- .uni,.hist,.faz,.acoes,.parte,.parc{padding:56px 0}.contas{padding:48px 0}
- .uni h2{font-size:26px;padding:6px 22px}.uni ul{gap:10px}.uni li{font-size:15px}.uni .ico{width:66px;height:66px}.uni .ico svg{width:32px;height:32px}.uni .q{font-size:38px;padding:0 16px}
- .sec-t h2,.hist h2,.parte h2{font-size:30px}
- .hist .c{grid-template-columns:1fr;gap:28px}.hist blockquote{font-size:20px}.pessoa .script{font-size:28px}.pessoa span:last-child{font-size:12.5px}.pessoas{gap:10px}.pessoa{padding:14px 10px 16px}
- .faz .lema{font-size:42px}.faz .g{grid-template-columns:1fr 1fr;gap:12px}.card div{padding:12px 12px 16px}.card h3{font-size:17px}.card p{font-size:14.5px}
- .evento{grid-template-columns:1fr;gap:10px;padding:20px;border-radius:24px}.evento .d{font-size:40px}.evento .d small{font-size:24px}
- .gal{grid-template-columns:repeat(3,1fr);gap:6px}.gal img:nth-child(n+4){display:none}
- .gal.q3{grid-template-columns:1fr 1fr}.gal.q3 img{height:130px}.gal.q3 img:first-child{grid-column:1/-1;height:190px}
- .contas h2{font-size:26px}
- .parte .c,.parc .box{grid-template-columns:1fr}.parc .t{padding:26px}.parc h2{font-size:28px}
-}
-
-.previa{background:#7d0f3f;color:#fff;font-size:14.5px;padding-block:10px}
-.previa .c{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.previa a{color:#fff;font-weight:700}
-.perg{background:#fff7fa;padding-block:72px;border-top:1px solid #f6cfdc}
-.perg h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:36px;color:var(--vinho);text-wrap:balance}
-.perg .intro{max-width:44em;margin-top:10px}
-.perg ol.qs{padding-left:1.2em;margin:24px 0 0;display:grid;gap:10px;max-width:50em}
-.perg h3{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:24px;color:var(--vinho);margin:44px 0 6px}
-.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:16px;margin-top:16px;padding:0;list-style:none}
-.fotos li{background:#fff;border:1px solid #f6cfdc;border-radius:18px;overflow:hidden}
-.fotos img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.fotos p{padding:10px 12px 12px;font-size:14px}
-.fotos b{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:999px;background:var(--mag);color:#fff;margin-right:6px;font-size:14px}
-:focus-visible{outline:3px solid var(--vinho);outline-offset:3px}
-
-section,footer{scroll-margin-top:84px}
-.pular{position:absolute;left:1rem;top:-5rem;z-index:20;padding:.75rem 1.25rem;border-radius:999px;background:#7d0f3f;color:#fff;font-weight:600}
-.pular:focus{top:1rem}
-.top a{text-decoration:none}
-.top nav a{color:var(--vinho);text-decoration:none}
-.top nav a:hover{color:var(--mag);text-decoration:underline}
-button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}
-.pix .rotulo{font-weight:600;font-size:15px;margin-top:14px}
-.pix .k{margin-top:6px}
-#pix-aviso{font-weight:600;color:#2e7d4f;min-height:1.6em;margin-top:10px}
-.foot a{color:#fff}
-.foot .contatos{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
-.redes{display:flex;gap:10px;margin:0;padding:0;list-style:none}
-.redes a{display:block;width:44px;height:44px;border-radius:50%;transition:opacity .15s ease}
-.redes a:hover{opacity:.75}
-.redes svg{display:block;width:44px;height:44px}
-.redes .fundo{fill:#fff}
-.redes .traco{fill:none;stroke:#b0104f;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
-.redes .ponto{fill:#b0104f}
-</style>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
   <script src="script.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
 <a class="pular" href="#inicio">Pular para o conteúdo</a>
-<div class="previa"><div class="c"><span>Prévia do novo site para revisão. Os formulários de voluntário e de parceiro voltam na versão final.</span></div></div>
 
 <header class="top"><div class="c">
- <a href="#inicio"><img src="assets/marca/logo-horizontal.jpg" alt="Elas Merecem um Dia Rosa"></a>
- <nav aria-label="Seções do site"><a href="#nossa-historia">Nossa história</a><a href="#o-projeto">O projeto</a><a href="#nossas-acoes">Nossas ações</a><a href="#prestacao-de-contas">Prestação de contas</a><a href="#parceiros">Parceiros</a><a href="#contato">Contato</a></nav>
- <a class="btn" href="#como-ajudar">Quero apoiar</a>
+ <a class="marca" href="#inicio"><img src="assets/marca/logo-horizontal.jpg" alt="Elas Merecem um Dia Rosa"></a>
+ <a class="btn apoiar" href="#como-ajudar">Quero apoiar</a>
+ <button class="topo__menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+ <nav id="menu" aria-label="Seções do site">
+  <a href="#nossa-historia">Nossa história</a>
+  <a href="#o-projeto">O projeto</a>
+  <a href="#nossas-acoes">Nossas ações</a>
+  <a href="#prestacao-de-contas">Prestação de contas</a>
+  <a class="so-menu" href="#como-ajudar">Como ajudar</a>
+  <a href="#parceiros">Parceiros</a>
+  <a href="#contato">Contato</a>
+ </nav>
 </div></header>
 
 <main>
@@ -201,21 +54,23 @@ button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}
  <figure><img src="assets/fotos/fundadoras-kits.jpg" alt="Tainara Oliveira e Carol Barbosa ao lado da mesa de kits do Outubro Rosa"><span class="tag"><b>Outubro Rosa</b>23 de outubro de 2026</span></figure>
 </div></section>
 
-<section class="uni"><div class="c">
- <h2>Ela cuida de tantos universos…</h2>
+<section class="uni" aria-labelledby="titulo-universos"><div class="c">
+ <h2 id="titulo-universos">Ela cuida de tantos universos…</h2>
  <ul>
-  <li><span class="ico"><svg viewBox="0 0 48 48"><path d="M8 22 24 9l16 13v17H8Z"/><path d="M24 33c-6-4-8-7-6-9.5 1.4-1.8 4.3-1.2 6 1 1.7-2.2 4.6-2.8 6-1 2 2.5 0 5.5-6 9.5Z"/></svg></span>Cuida da família.</li>
-  <li><span class="ico"><svg viewBox="0 0 48 48"><rect x="7" y="15" width="34" height="24" rx="4"/><path d="M18 15v-4h12v4M24 33c-5-3.5-7-6-5.3-8 1.2-1.5 3.8-1 5.3.9 1.5-1.9 4.1-2.4 5.3-.9 1.7 2-.3 4.5-5.3 8Z"/></svg></span>Cuida do trabalho.</li>
-  <li><span class="ico"><svg viewBox="0 0 48 48"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="19" r="4"/><circle cx="37" cy="19" r="4"/><path d="M14 38c0-6 4-10 10-10s10 4 10 10M4 36c0-4 3-7 7-7M44 36c0-4-3-7-7-7"/></svg></span>Cuida de quem está ao redor.</li>
+  <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22 24 9l16 13v17H8Z"/><path d="M24 33c-6-4-8-7-6-9.5 1.4-1.8 4.3-1.2 6 1 1.7-2.2 4.6-2.8 6-1 2 2.5 0 5.5-6 9.5Z"/></svg></span>Cuida da família.</li>
+  <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="15" width="34" height="24" rx="4"/><path d="M18 15v-4h12v4M24 33c-5-3.5-7-6-5.3-8 1.2-1.5 3.8-1 5.3.9 1.5-1.9 4.1-2.4 5.3-.9 1.7 2-.3 4.5-5.3 8Z"/></svg></span>Cuida do trabalho.</li>
+  <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="19" r="4"/><circle cx="37" cy="19" r="4"/><path d="M14 38c0-6 4-10 10-10s10 4 10 10M4 36c0-4 3-7 7-7M44 36c0-4-3-7-7-7"/></svg></span>Cuida de quem está ao redor.</li>
  </ul>
  <p class="q">E quem cuida dela?</p>
 </div></section>
 
-<section class="hist" id="nossa-historia"><div class="c">
+<section class="hist" id="nossa-historia" aria-labelledby="titulo-historia"><div class="c">
  <figure><img src="assets/fotos/fundadoras.jpg" alt="Tainara Oliveira e Carol Barbosa"></figure>
  <div>
   <span class="rot">NOSSA HISTÓRIA</span>
-  <h2>Quem faz acontecer</h2>
+  <h2 id="titulo-historia">Quem faz acontecer</h2>
+  <p class="relato">O Elas Merecem um Dia Rosa nasceu de duas histórias. A Carol perdeu a tia e madrinha, aos 53 anos, para um câncer de mama, e quis transformar a saudade em cuidado para outras mulheres. Ela chamou a Tainara, que encontrou na cunhada, Leidy Aquino, a maior inspiração para cada detalhe: a força e a vaidade de quem enfrenta o tratamento sem deixar de se cuidar.</p>
+  <p class="relato">O primeiro Dia Rosa aconteceu em outubro de 2026, no Ambulatório Monte Azul.</p>
   <blockquote>“Mais do que realizar eventos, queremos criar momentos em que mulheres possam se sentir vistas, cuidadas, valorizadas e lembradas de que também merecem receber.”</blockquote>
   <div class="pessoas">
    <p class="pessoa"><span class="script">Tainara Oliveira</span><span>Enfermeira e Acolhedora</span></p>
@@ -226,55 +81,139 @@ button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}
 
 <section class="videos" id="por-que-nasceu" aria-labelledby="titulo-videos"><div class="c">
  <div class="sec-t"><span class="rot">EM VÍDEO</span><h2 id="titulo-videos">Por que o projeto nasceu</h2><p>Tainara, Carol e Leidy contam como tudo começou.</p></div>
- <ul class="lista-videos"><li><figure><video controls preload="none" playsinline poster="assets/fotos/video-tainara.jpg" aria-label="Vídeo de Tainara Oliveira, 3 min 53 s"><source src="assets/videos/tainara.mp4" type="video/mp4"><track kind="captions" src="assets/videos/tainara.vtt" srclang="pt-BR" label="Português" default>Seu navegador não toca este vídeo. <a href="assets/videos/tainara.mp4">Baixe o vídeo de Tainara Oliveira</a>.</video><figcaption><span class="script">Tainara Oliveira</span><span class="dur"><time datetime="PT3M53S">3 min 53 s</time></span></figcaption></figure></li><li><figure><video controls preload="none" playsinline poster="assets/fotos/video-carol.jpg" aria-label="Vídeo de Carol Barbosa, 2 min"><source src="assets/videos/carol.mp4" type="video/mp4"><track kind="captions" src="assets/videos/carol.vtt" srclang="pt-BR" label="Português" default>Seu navegador não toca este vídeo. <a href="assets/videos/carol.mp4">Baixe o vídeo de Carol Barbosa</a>.</video><figcaption><span class="script">Carol Barbosa</span><span class="dur"><time datetime="PT2M">2 min</time></span></figcaption></figure></li><li><figure><video controls preload="none" playsinline poster="assets/fotos/video-leidy.jpg" aria-label="Vídeo de Leidy Aquino, 2 min 23 s"><source src="assets/videos/leidy.mp4" type="video/mp4"><track kind="captions" src="assets/videos/leidy.vtt" srclang="pt-BR" label="Português" default>Seu navegador não toca este vídeo. <a href="assets/videos/leidy.mp4">Baixe o vídeo de Leidy Aquino</a>.</video><figcaption><span class="script">Leidy Aquino</span><span class="dur"><time datetime="PT2M23S">2 min 23 s</time></span></figcaption></figure></li></ul>
+ <ul class="lista-videos">
+  <li><figure><video controls preload="none" playsinline poster="assets/fotos/video-tainara.jpg" aria-label="Vídeo de Tainara Oliveira, 3 min 53 s"><source src="assets/videos/tainara.mp4" type="video/mp4"><track kind="captions" src="assets/videos/tainara.vtt" srclang="pt-BR" label="Português" default>Seu navegador não toca este vídeo. <a href="assets/videos/tainara.mp4">Baixe o vídeo de Tainara Oliveira</a>.</video><figcaption><span class="script">Tainara Oliveira</span><span class="dur"><time datetime="PT3M53S">3 min 53 s</time></span></figcaption></figure></li>
+  <li><figure><video controls preload="none" playsinline poster="assets/fotos/video-carol.jpg" aria-label="Vídeo de Carol Barbosa, 2 min"><source src="assets/videos/carol.mp4" type="video/mp4"><track kind="captions" src="assets/videos/carol.vtt" srclang="pt-BR" label="Português" default>Seu navegador não toca este vídeo. <a href="assets/videos/carol.mp4">Baixe o vídeo de Carol Barbosa</a>.</video><figcaption><span class="script">Carol Barbosa</span><span class="dur"><time datetime="PT2M">2 min</time></span></figcaption></figure></li>
+  <li><figure><video controls preload="none" playsinline poster="assets/fotos/video-leidy.jpg" aria-label="Vídeo de Leidy Aquino, 2 min 23 s"><source src="assets/videos/leidy.mp4" type="video/mp4"><track kind="captions" src="assets/videos/leidy.vtt" srclang="pt-BR" label="Português" default>Seu navegador não toca este vídeo. <a href="assets/videos/leidy.mp4">Baixe o vídeo de Leidy Aquino</a>.</video><figcaption><span class="script">Leidy Aquino</span><span class="dur"><time datetime="PT2M23S">2 min 23 s</time></span></figcaption></figure></li>
+ </ul>
 </div></section>
 
-<section class="faz" id="o-projeto"><div class="c">
- <div class="sec-t"><span class="rot">O PROJETO</span><span class="lema">Cuidar, conectar e inspirar</span><p>É o nosso lema, e cada ação nasce dele.</p></div>
+<section class="faz" id="o-projeto" aria-labelledby="titulo-projeto"><div class="c">
+ <div class="sec-t"><span class="rot">O PROJETO</span><h2 id="titulo-projeto" class="lema">Cuidar, conectar e inspirar</h2><p>É o nosso lema, e cada ação nasce dele.</p></div>
  <div class="g">
-  <article class="card"><img src="assets/fotos/maquiagem-3-b.jpg" alt="Tainara Oliveira maquia uma participante no Outubro Rosa"><div><h3>Ações de saúde e autocuidado</h3><p>Momentos para olhar para si, cuidar do corpo, da mente e da autoestima.</p></div></article>
-  <article class="card"><img src="assets/fotos/kits-2.jpg" alt=""><div><h3>Campanhas de arrecadação e solidariedade</h3><p>Transformar apoio em ação e fazer o cuidado chegar a quem precisa.</p></div></article>
-  <article class="card"><img src="assets/fotos/roda-b.jpg" alt="Roda de conversa com as participantes, conduzida por Tainara Oliveira e Carol Barbosa"><div><h3>Encontros de acolhimento feminino</h3><p>Espaços para conversar, compartilhar experiências, ouvir e ser ouvida.</p></div></article>
-  <article class="card"><img src="assets/fotos/palestra-tainara.jpg" alt="Tainara Oliveira apresenta a palestra"><div><h3>Palestras em empresas</h3><p>Encontros com equipes de empresas, como a da BroadTec.</p></div></article>
+  <article class="card"><img src="assets/fotos/maquiagem-3-b.jpg" alt="Tainara Oliveira maquia uma participante no Outubro Rosa" loading="lazy"><div><h3>Ações de saúde e autocuidado</h3><p>Momentos para olhar para si, cuidar do corpo, da mente e da autoestima.</p></div></article>
+  <article class="card"><img src="assets/fotos/kits-2.jpg" alt="Kits de cuidado preparados para as participantes" loading="lazy"><div><h3>Campanhas de arrecadação e solidariedade</h3><p>Transformar apoio em ação e fazer o cuidado chegar a quem precisa.</p></div></article>
+  <article class="card"><img src="assets/fotos/roda-b.jpg" alt="Roda de conversa com as participantes, conduzida por Tainara Oliveira e Carol Barbosa" loading="lazy"><div><h3>Encontros de acolhimento feminino</h3><p>Espaços para conversar, compartilhar experiências, ouvir e ser ouvida.</p></div></article>
+  <article class="card"><img src="assets/fotos/palestra-tainara.jpg" alt="Tainara Oliveira apresenta a palestra" loading="lazy"><div><h3>Palestras em empresas</h3><p>Encontros com equipes de empresas, como a da BroadTec.</p></div></article>
  </div>
 </div></section>
 
-<section class="acoes" id="nossas-acoes"><div class="c">
- <div class="sec-t"><span class="rot">NOSSAS AÇÕES</span><h2>Já fizemos</h2><p>Aqui compartilhamos nossas campanhas, arrecadações, parcerias e os resultados das ações que realizamos juntas.</p></div>
+<section class="acoes" id="nossas-acoes" aria-labelledby="titulo-acoes"><div class="c">
+ <div class="sec-t"><span class="rot">NOSSAS AÇÕES</span><h2 id="titulo-acoes">Já fizemos</h2><p>Aqui compartilhamos nossas campanhas, arrecadações, parcerias e os resultados das ações que realizamos juntas.</p></div>
  <article class="evento">
   <div class="d">23/10<small>Outubro Rosa</small></div>
-  <div><h3>Um dia rosa para elas</h3><p>Kits de cuidado, café, maquiagem, conversa e muito acolhimento.</p>
-   <div class="gal"><img src="assets/fotos/grupo-2-b.jpg" alt="Participantes do Outubro Rosa com os kits, com Tainara Oliveira e Carol Barbosa"><img src="assets/fotos/maquiagem-1-b.jpg" alt="Carol Barbosa maquia uma participante"><img src="assets/fotos/kits-1.jpg" alt=""><img src="assets/fotos/cartao-merece.jpg" alt=""><img src="assets/fotos/cafe.jpg" alt=""></div></div>
+  <div><h3>Um dia rosa para elas</h3><p>No Ambulatório Monte Azul, nosso primeiro evento: kits de cuidado, café, maquiagem, conversa e muito acolhimento.</p>
+   <div class="gal"><img src="assets/fotos/grupo-2-b.jpg" alt="Participantes do Outubro Rosa com os kits, com Tainara Oliveira e Carol Barbosa" loading="lazy"><img src="assets/fotos/maquiagem-1-b.jpg" alt="Carol Barbosa maquia uma participante" loading="lazy"><img src="assets/fotos/kits-1.jpg" alt="Mesa com os kits de cuidado" loading="lazy"><img src="assets/fotos/cartao-merece.jpg" alt="Cartão com a frase: você também merece cuidado" loading="lazy"><img src="assets/fotos/cafe.jpg" alt="Mesa do café" loading="lazy"></div></div>
  </article>
  <article class="evento">
   <div class="d">18/11<small>Palestra</small></div>
   <div><h3>Palestra na BroadTec</h3><p>Palestra para a equipe da BroadTec.</p>
-   <div class="gal q3"><img src="assets/fotos/palestra-tela.jpg" alt="Apresentação da palestra na BroadTec"><img src="assets/fotos/tainara-palestra.jpg" alt="Tainara Oliveira na palestra"><img src="assets/fotos/tainara-camiseta.jpg" alt=""></div></div>
+   <div class="gal q3"><img src="assets/fotos/palestra-tela.jpg" alt="Apresentação da palestra na BroadTec" loading="lazy"><img src="assets/fotos/tainara-palestra.jpg" alt="Tainara Oliveira na palestra" loading="lazy"><img src="assets/fotos/tainara-camiseta.jpg" alt="Tainara Oliveira com a camiseta do projeto" loading="lazy"></div></div>
+ </article>
+ <article class="evento evento--proximo">
+  <div class="d">Dez<small>Em breve</small></div>
+  <div><h3>Elas Merecem Celebrar</h3><p>Nosso próximo encontro, em dezembro de 2026. Novos encontros, novas conexões, novas formas de cuidar.</p><p><a class="btn o" href="#como-ajudar">Quero ajudar nesta ação</a></p></div>
  </article>
 </div></section>
 
-<section class="contas" id="prestacao-de-contas"><div class="c"><div class="box">
+<section class="contas" id="prestacao-de-contas" aria-labelledby="titulo-contas"><div class="c"><div class="box">
  <span class="rot">PRESTAÇÃO DE CONTAS</span>
- <h2>Toda ajuda recebida merece transparência</h2>
+ <h2 id="titulo-contas">Toda ajuda recebida merece transparência</h2>
  <p>Aqui vamos publicar, todo mês, o balanço do que entrou e de como foi usado nas ações.</p>
 </div></div></section>
 
-<section class="parte" id="como-ajudar"><div class="c">
- <div>
-  <h2>Você também pode fazer parte dessa <span class="script" style="font-size:1.3em">história!</span></h2>
-  <p style="margin-top:14px">Seja com uma doação, seu tempo, seu trabalho ou uma parceria, toda contribuição pode fazer a diferença.</p>
-  <ul><li>Apoiando o projeto</li><li>Participando dos nossos eventos</li><li>Contribuindo com doações ou brindes</li><li>Divulgando e conectando mais pessoas</li></ul>
+<section class="parte" id="como-ajudar" aria-labelledby="titulo-ajudar"><div class="c">
+ <div class="topo-ajuda">
+  <div>
+   <h2 id="titulo-ajudar">Você também pode fazer parte dessa <span class="script" style="font-size:1.3em">história!</span></h2>
+   <p style="margin-top:14px">Seja com uma doação, seu tempo, seu trabalho ou uma parceria, toda contribuição pode fazer a diferença.</p>
+   <ul class="jeitos"><li>Apoiando o projeto</li><li>Participando dos nossos eventos</li><li>Contribuindo com doações ou brindes</li><li>Divulgando e conectando mais pessoas</li></ul>
+  </div>
+  <div class="pix"><span class="script" style="font-size:40px">Doe</span><p>Sua contribuição ajuda a transformar uma ação em um momento de cuidado.</p><p class="rotulo" id="pix-rotulo">Chave PIX (e-mail)</p><p class="k" id="pix-chave">elasmerecemumdiarosa@<wbr>gmail.com</p><button class="btn" type="button" data-copiar="pix-chave" data-aviso="pix-aviso">Copiar PIX</button><p id="pix-aviso" role="status" aria-live="polite"></p></div>
  </div>
- <div class="pix"><span class="script" style="font-size:40px">Doe</span><p>Sua contribuição ajuda a transformar uma ação em um momento de cuidado.</p><p class="rotulo" id="pix-rotulo">Chave PIX (e-mail)</p><p class="k" id="pix-chave">elasmerecemumdiarosa@<wbr>gmail.com</p><button class="btn" type="button" data-copiar="pix-chave" data-aviso="pix-aviso">Copiar PIX</button><p id="pix-aviso" role="status" aria-live="polite"></p></div>
+
+ <div class="ajuda-cartoes">
+  <article class="cartao" aria-labelledby="titulo-produtos">
+   <h3 id="titulo-produtos">Doe produtos</h3>
+   <p>Recebemos:</p>
+   <ul class="lista-coracao"><li>alimentos</li><li>itens de higiene</li><li>cosméticos</li><li>kits de autocuidado</li><li>brindes</li><li>materiais para oficinas</li><li>itens para campanhas</li></ul>
+   <p class="campanha"><b>Elas Merecem Celebrar, em dezembro:</b> panetones, caixas de bombom, itens para bingo e brindes.</p>
+   <p>Para combinar a entrega, fale com a gente pelo <a href="mailto:elasmerecemumdiarosa@gmail.com">e-mail</a> ou pelo <a href="https://www.instagram.com/elasmerecem_umdiarosa/" target="_blank" rel="noopener">Instagram</a>.</p>
+  </article>
+
+  <article class="cartao" aria-labelledby="titulo-voluntario">
+   <h3 id="titulo-voluntario">Seja voluntário</h3>
+   <p>Conte um pouco sobre você e como gostaria de ajudar. A gente entra em contato.</p>
+   <form class="form" action="https://api.web3forms.com/submit" method="post" data-formulario>
+    <input type="hidden" name="access_key" value="COLOQUE_A_CHAVE_DO_WEB3FORMS">
+    <input type="hidden" name="subject" value="Novo voluntário pelo site">
+    <input type="hidden" name="from_name" value="Site Elas Merecem um Dia Rosa">
+    <input type="checkbox" name="botcheck" class="escondido" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="campo"><label for="v-nome">Nome</label><input id="v-nome" name="Nome" type="text" autocomplete="name" required></div>
+    <div class="campos-lado">
+     <div class="campo"><label for="v-email">E-mail</label><input id="v-email" name="email" type="email" autocomplete="email" required></div>
+     <div class="campo"><label for="v-whatsapp">WhatsApp</label><input id="v-whatsapp" name="WhatsApp" type="tel" autocomplete="tel" inputmode="tel" required></div>
+    </div>
+    <div class="campo"><label for="v-area">Área de interesse <span class="opcional">(opcional)</span></label><input id="v-area" name="Área de interesse" type="text" placeholder="Ex.: saúde, beleza, eventos, divulgação"></div>
+    <div class="campo"><label for="v-ajuda">Como gostaria de ajudar?</label><textarea id="v-ajuda" name="Como gostaria de ajudar" rows="4" required></textarea></div>
+    <p class="form__nota">Usamos seus dados só para falar com você sobre o voluntariado. Veja a <a href="privacidade.html">política de privacidade</a>.</p>
+    <button class="btn" type="submit">Quero ser voluntário</button>
+    <p class="form__aviso" role="status" aria-live="polite"></p>
+   </form>
+  </article>
+ </div>
 </div></section>
 
-<section class="parc" id="parceiros"><div class="c"><div class="box">
- <img src="assets/fotos/sacola.jpg" alt="Sacola com a logo do Elas Merecem um Dia Rosa">
- <div class="t"><h2>Convite aos nossos <span class="script" style="font-size:1.25em">parceiros</span></h2><p>Convidamos empresas, profissionais e instituições a se unirem ao Elas Merecem um Dia Rosa, fortalecendo ações de saúde, autocuidado, acolhimento e valorização da mulher.</p><p style="margin:16px 0 22px;font-weight:600">Quando muitas mãos se unem, o cuidado chega mais longe.</p><a class="btn" href="mailto:elasmerecemumdiarosa@gmail.com?subject=Parceria%20com%20o%20Elas%20Merecem%20um%20Dia%20Rosa">Quero ser parceiro</a></div>
-</div></div></section>
+<section class="parc" id="parceiros" aria-labelledby="titulo-parceiros"><div class="c">
+ <div class="box">
+  <img src="assets/fotos/sacola.jpg" alt="Sacola com a logo do Elas Merecem um Dia Rosa" loading="lazy">
+  <div class="t">
+   <h2 id="titulo-parceiros">Convite aos nossos <span class="script" style="font-size:1.25em">parceiros</span></h2>
+   <p>Convidamos empresas, profissionais e instituições a se unirem ao Elas Merecem um Dia Rosa, fortalecendo ações de saúde, autocuidado, acolhimento e valorização da mulher.</p>
+   <ul class="possibilidades" aria-label="Possibilidades de parceria"><li>Patrocínio de ações</li><li>Doação de produtos</li><li>Fornecimento de serviços</li><li>Apoio institucional</li><li>Voluntariado corporativo</li><li>Parcerias para eventos</li></ul>
+   <p style="margin-bottom:22px;font-weight:600">Quando muitas mãos se unem, o cuidado chega mais longe.</p>
+   <a class="btn" href="#proposta">Quero ser parceiro</a>
+  </div>
+ </div>
 
-
+ <article class="cartao proposta" id="proposta" aria-labelledby="titulo-proposta">
+  <h3 id="titulo-proposta">Proposta de parceria</h3>
+  <p>Conte quem é a sua empresa ou instituição e como quer caminhar com a gente.</p>
+  <form class="form" action="https://api.web3forms.com/submit" method="post" data-formulario>
+   <input type="hidden" name="access_key" value="COLOQUE_A_CHAVE_DO_WEB3FORMS">
+   <input type="hidden" name="subject" value="Nova proposta de parceria pelo site">
+   <input type="hidden" name="from_name" value="Site Elas Merecem um Dia Rosa">
+   <input type="checkbox" name="botcheck" class="escondido" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <div class="campos-lado">
+    <div class="campo"><label for="p-empresa">Nome da empresa ou instituição</label><input id="p-empresa" name="Empresa" type="text" autocomplete="organization" required></div>
+    <div class="campo"><label for="p-cnpj">CNPJ <span class="opcional">(opcional)</span></label><input id="p-cnpj" name="CNPJ" type="text" autocomplete="off"></div>
+   </div>
+   <div class="campos-lado">
+    <div class="campo"><label for="p-responsavel">Responsável</label><input id="p-responsavel" name="Responsável" type="text" autocomplete="name" required></div>
+    <div class="campo"><label for="p-tipo">Tipo de parceria</label><select id="p-tipo" name="Tipo de parceria" required><option value="">Escolha uma opção</option><option>Patrocínio de ações</option><option>Doação de produtos</option><option>Fornecimento de serviços</option><option>Apoio institucional</option><option>Voluntariado corporativo</option><option>Parcerias para eventos</option><option>Outro</option></select></div>
+   </div>
+   <div class="campos-lado">
+    <div class="campo"><label for="p-email">E-mail</label><input id="p-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="campo"><label for="p-telefone">Telefone</label><input id="p-telefone" name="Telefone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+   </div>
+   <div class="campo"><label for="p-mensagem">Mensagem</label><textarea id="p-mensagem" name="Mensagem" rows="4" required></textarea></div>
+   <p class="form__nota">Usamos esses dados só para responder sobre a parceria. Veja a <a href="privacidade.html">política de privacidade</a>.</p>
+   <button class="btn" type="submit">Enviar proposta de parceria</button>
+   <p class="form__aviso" role="status" aria-live="polite"></p>
+  </form>
+ </article>
+</div></section>
 </main>
-<footer class="foot" id="contato"><div class="c"><span class="script">Elas Merecem um Dia Rosa</span><div class="contatos"><ul class="redes"><li><a href="mailto:elasmerecemumdiarosa@gmail.com" aria-label="E-mail: elasmerecemumdiarosa@gmail.com" title="elasmerecemumdiarosa@gmail.com"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="24" class="fundo"/><rect x="13" y="16" width="22" height="16" rx="2.5" class="traco"/><path d="m13.8 17.6 10.2 8 10.2-8" class="traco"/></svg></a></li><li><a href="https://www.instagram.com/elasmerecem_umdiarosa/" target="_blank" rel="noopener" aria-label="Instagram: @elasmerecem_umdiarosa" title="@elasmerecem_umdiarosa"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="24" class="fundo"/><rect x="14" y="14" width="20" height="20" rx="6" class="traco"/><circle cx="24" cy="24" r="4.8" class="traco"/><circle cx="29.7" cy="18.3" r="1.4" class="ponto"/></svg></a></li></ul><a href="privacidade.html">Política de privacidade</a></div></div></footer>
+
+<footer class="foot" id="contato"><div class="c">
+ <span class="script">Elas Merecem um Dia Rosa</span>
+ <div class="contatos">
+  <ul class="redes">
+   <li><a href="mailto:elasmerecemumdiarosa@gmail.com" aria-label="E-mail: elasmerecemumdiarosa@gmail.com" title="elasmerecemumdiarosa@gmail.com"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="24" class="fundo"/><rect x="13" y="16" width="22" height="16" rx="2.5" class="traco"/><path d="m13.8 17.6 10.2 8 10.2-8" class="traco"/></svg></a></li>
+   <li><a href="https://www.instagram.com/elasmerecem_umdiarosa/" target="_blank" rel="noopener" aria-label="Instagram: @elasmerecem_umdiarosa" title="@elasmerecem_umdiarosa"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="24" class="fundo"/><rect x="14" y="14" width="20" height="20" rx="6" class="traco"/><circle cx="24" cy="24" r="4.8" class="traco"/><circle cx="29.7" cy="18.3" r="1.4" class="ponto"/></svg></a></li>
+  </ul>
+  <a href="privacidade.html">Política de privacidade</a>
+ </div>
+</div></footer>
 </body>
 </html>
