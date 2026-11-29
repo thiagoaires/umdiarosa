@@ -485,3 +485,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 .documento ul { padding-left: 1.25rem; }
 .documento li + li { margin-top: 0.35rem; }
 .atualizado { font-size: 0.9375rem; }
+
+/* Ícones redondos de e-mail e Instagram (como no site do Dr. Vitor) */
+.redes{display:flex;gap:10px;margin:0;padding:0;list-style:none}
+.redes a{display:block;width:44px;height:44px;border-radius:50%;transition:opacity .15s ease}
+.redes a:hover{opacity:.75}
+.redes svg{display:block;width:44px;height:44px}
+.redes .fundo{fill:#fff}
+.redes .traco{fill:none;stroke:#7a1040;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.redes .ponto{fill:#7a1040}

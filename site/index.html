@@ -155,7 +155,14 @@ button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}
 .pix .k{margin-top:6px}
 #pix-aviso{font-weight:600;color:#2e7d4f;min-height:1.6em;margin-top:10px}
 .foot a{color:#fff}
-.foot .contatos{display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot .contatos{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.redes{display:flex;gap:10px;margin:0;padding:0;list-style:none}
+.redes a{display:block;width:44px;height:44px;border-radius:50%;transition:opacity .15s ease}
+.redes a:hover{opacity:.75}
+.redes svg{display:block;width:44px;height:44px}
+.redes .fundo{fill:#fff}
+.redes .traco{fill:none;stroke:#b0104f;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.redes .ponto{fill:#b0104f}
 </style>
   <script src="script.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
@@ -249,6 +256,6 @@ button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}
 
 
 </main>
-<footer class="foot" id="contato"><div class="c"><span class="script">Elas Merecem um Dia Rosa</span><span class="contatos"><a href="mailto:elasmerecemumdiarosa@gmail.com">elasmerecemumdiarosa@gmail.com</a><a href="https://www.instagram.com/elasmerecem_umdiarosa/" rel="noopener">@elasmerecem_umdiarosa</a><a href="privacidade.html">Política de privacidade</a></span></div></footer>
+<footer class="foot" id="contato"><div class="c"><span class="script">Elas Merecem um Dia Rosa</span><div class="contatos"><ul class="redes"><li><a href="mailto:elasmerecemumdiarosa@gmail.com" aria-label="E-mail: elasmerecemumdiarosa@gmail.com" title="elasmerecemumdiarosa@gmail.com"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="24" class="fundo"/><rect x="13" y="16" width="22" height="16" rx="2.5" class="traco"/><path d="m13.8 17.6 10.2 8 10.2-8" class="traco"/></svg></a></li><li><a href="https://www.instagram.com/elasmerecem_umdiarosa/" target="_blank" rel="noopener" aria-label="Instagram: @elasmerecem_umdiarosa" title="@elasmerecem_umdiarosa"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="24" class="fundo"/><rect x="14" y="14" width="20" height="20" rx="6" class="traco"/><circle cx="24" cy="24" r="4.8" class="traco"/><circle cx="29.7" cy="18.3" r="1.4" class="ponto"/></svg></a></li></ul><a href="privacidade.html">Política de privacidade</a></div></div></footer>
 </body>
 </html>
