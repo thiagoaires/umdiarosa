@@ -57,7 +57,7 @@ class Pagina(HTMLParser):
                     self.ancoras.append(valor[1:])
             else:
                 self.recursos.append(valor)
-        if tag == "meta" and a.get("property", "").startswith("og:image"):
+        if tag == "meta" and a.get("property") == "og:image":
             self.recursos.append(a.get("content", ""))
         if tag == "form":
             self._form = {"action": a.get("action"), "method": (a.get("method") or "").lower(), "inputs": {}}
