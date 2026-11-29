@@ -121,5 +121,25 @@ class PrepararFoto(unittest.TestCase):
             self.assertIn('width="100" height="50"', r.stdout)
 
 
+class VideoComLocalizacao(unittest.TestCase):
+    def test_detecta_localizacao_de_video_do_iphone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v.mov"
+            video.write_bytes(b"\x00\x00\x00\x18ftypqt  " + b"com.apple.quicktime.location.ISO6709" + b"+23.5-046.6/")
+            self.assertTrue(checar_site.video_com_localizacao(video))
+
+    def test_detecta_atomo_xyz(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v.mp4"
+            video.write_bytes(b"\x00\x00\x00\x18ftypisom" + b"\xa9xyz" + b"+23.5-046.6/")
+            self.assertTrue(checar_site.video_com_localizacao(video))
+
+    def test_aceita_video_sem_localizacao(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v.mp4"
+            video.write_bytes(b"\x00\x00\x00\x18ftypisom" + b"\x00" * 64)
+            self.assertFalse(checar_site.video_com_localizacao(video))
+
+
 if __name__ == "__main__":
     unittest.main()

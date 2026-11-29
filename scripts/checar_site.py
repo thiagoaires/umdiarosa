@@ -107,6 +107,12 @@ def tem_exif(caminho):
     return False
 
 
+def video_com_localizacao(caminho):
+    """True se o vídeo guarda a localização de onde foi gravado (iPhone: ISO6709; QuickTime: átomo ©xyz)."""
+    dados = caminho.read_bytes()
+    return b"ISO6709" in dados or b"\xa9xyz" in dados
+
+
 def eh_externo(url):
     partes = urlsplit(url)
     return bool(partes.scheme) or url.startswith("//")
@@ -127,6 +133,8 @@ def checar(raiz=RAIZ):
             problemas.append(f"{nome}: existe mas não está no git (confira o .gitignore) e não seria publicado")
         if arquivo.suffix.lower() in {".jpg", ".jpeg"} and tem_exif(arquivo):
             problemas.append(f"{nome}: foto com metadados EXIF, que podem incluir a localização; use scripts/preparar_foto.py")
+        if arquivo.suffix.lower() in {".mp4", ".mov", ".m4v"} and video_com_localizacao(arquivo):
+            problemas.append(f"{nome}: vídeo com a localização gravada; converta com ffmpeg -map_metadata -1 (ver CLAUDE.md)")
 
     for arquivo in sorted(raiz.rglob("*.html")):
         nome = arquivo.relative_to(raiz)

@@ -17,9 +17,9 @@ Respostas da idealizadora (29/11/2026):
 
 Como borrar rostos: `scripts/borrar_rostos.py` (comandos `marcar` e `borrar`, explicados no próprio arquivo). Por dentro, ele faz isto: detectar rostos com o Vision do macOS (Swift, `VNDetectFaceRectanglesRequest`) na foto inteira e em pedaços ampliados, conferir cada rosto numerado a olho, acrescentar à mão os que escaparem (perfil, rosto pequeno) e borrar com máscara elíptica (`-compose CopyOpacity`). Foto em que não dá para garantir todos os rostos fica de fora. Os arquivos borrados terminam em `-b.jpg`.
 
-As fotos com rosto sem borrar ficaram públicas entre 15:55 e 16:43 de 29/11/2026 e continuam no histórico do git (commits `bea6515` e `66770c3`) até alguém reescrever o histórico.
+As fotos com rosto sem borrar ficaram públicas entre 15:55 e 16:43 de 29/11/2026. Em 29/11 o histórico foi reescrito (`git filter-branch`, com autorização do Thiago) e enviado à força, e os artefatos de publicação com essas fotos foram apagados. Os commits antigos (`bea6515`, `66770c3`, `b754a07`, `720d208`, `3279ea9`) ainda podem ser abertos pelo endereço exato até o suporte do GitHub limpá-los ou o repositório ser recriado.
 
-Ainda falta: os vídeos em Nossa história, tirar a faixa de prévia, levar o visual para um CSS só (página inicial e privacidade) e devolver os formulários e o menu do celular.
+Ainda falta: legendas dos vídeos, tirar a faixa de prévia, levar o visual para um CSS só (página inicial e privacidade) e devolver os formulários e o menu do celular.
 
 ## Regras
 
@@ -62,7 +62,7 @@ Toda `<img>` leva `alt` descrevendo a cena, `width` e `height` reais e `loading=
 
 **Balanço do mês:** salvar como `site/assets/balancos/AAAA-MM.jpg` com o `preparar_foto.py`. Usar a estrutura do comentário BALANÇO: a imagem do mês mais recente em destaque, com `alt` transcrevendo os números principais (o que entrou e como foi usado), e o mês anterior passando para a lista "Meses anteriores".
 
-**Vídeos (Nossa história):** subir no YouTube, como não listado se preferirem. Antes do primeiro vídeo, criar no `script.js` uma fachada (miniatura com botão de play que só troca por `<iframe>` de `youtube-nocookie.com` ao tocar) e acrescentar o YouTube na seção "O que o site não faz" da política de privacidade.
+**Vídeos (seção `#por-que-nasceu`):** ficam no próprio site, em `site/assets/videos/`, com `preload="none"` e capa em `site/assets/fotos/video-NOME.jpg`. O vídeo de iPhone guarda a localização: converter sempre com `ffmpeg -i ORIGINAL.MOV -map 0:v:0 -map 0:a:0 -map_metadata -1 -map_chapters -1 -vf scale=540:960 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -ac 1 -movflags +faststart site/assets/videos/NOME.mp4` (o verificador recusa vídeo com localização). Hoje: Tainara Oliveira (IMG_5280), Carol Barbosa (IMG_5276) e Leidy Aquino (IMG_5278). Legendas ainda não existem.
 
 **Logos de parceiros:** em `site/assets/parceiros/`, listados no ponto marcado LOGOS da seção `#parceiros`, cada um com `alt` igual ao nome da empresa.
 
