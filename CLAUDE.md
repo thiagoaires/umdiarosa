@@ -75,7 +75,7 @@ gh run watch --repo thiagoaires/umdiarosa   # acompanhar até terminar
 1. No registro.br, apontar o DNS para o GitHub Pages: registros A `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; AAAA `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`; CNAME `www` → `thiagoaires.github.io`.
 2. Verificar o domínio na conta do GitHub (Settings → Pages → verified domains) para ninguém mais usá-lo.
 3. `gh api -X PUT repos/thiagoaires/umdiarosa/pages -f cname=umdiarosa.com.br`, esperar o certificado e ligar `https_enforced`.
-4. No site: apagar `<meta name="robots" content="noindex">` das duas páginas, trocar `og:url` e `og:image` para `https://umdiarosa.com.br/...` e acrescentar `<link rel="canonical" href="https://umdiarosa.com.br/">`.
+4. No site: apagar `<meta name="robots" content="noindex, noimageindex">` das duas páginas, tirar a regra `Disallow: /umdiarosa/assets/` do `robots.txt` do repositório `thiagoaires/thiagoaires.github.io` (ela só vale para o endereço provisório), trocar `og:url` e `og:image` para `https://umdiarosa.com.br/...` e acrescentar `<link rel="canonical" href="https://umdiarosa.com.br/">`.
 
 ## Pendências (conferir antes de dizer que algo está pronto)
 
