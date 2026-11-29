@@ -10,18 +10,23 @@ Site estático do projeto social Elas Merecem um Dia Rosa. A idealizadora manda 
 
 A página inicial publicada é uma **prévia para a idealizadora revisar** (visual "A com as seções da B", escolhido pelo Thiago no visual companion; maquetes em `.superpowers/brainstorm/`). Ela tem o CSS dentro do próprio `index.html` (o `styles.css` continua servindo só a `privacidade.html`), uma faixa de prévia no topo e a seção `#perguntas` no fim. Os formulários de voluntário e de parceiro saíram da página inicial nesta prévia; a versão anterior completa está no commit `8d0ccad`.
 
-O Thiago autorizou publicar as fotos com rosto de participantes antes da resposta sobre autorização de imagem, assumindo o risco. Quando a idealizadora responder:
-- trocar ou borrar as fotos não autorizadas (e lembrar que elas continuam no histórico do git);
-- decidir os vídeos e o lema (três ou quatro palavras);
-- tirar a faixa de prévia e a seção `#perguntas`;
-- levar o visual para um CSS só (página inicial e privacidade) e devolver os formulários e o menu do celular.
+Respostas da idealizadora (29/11/2026):
+- **Fotos:** nenhuma pessoa além da Tainara e da Carol tem autorização de uso de imagem. Todo rosto de participante ou de terceiro (inclusive funcionários de empresas parceiras) é borrado antes de publicar. Ela vai começar a colher o termo de autorização no próximo encontro e talvez consiga algumas da ação anterior.
+- **Vídeos:** os três vídeos longos (IMG_5276, IMG_5278, IMG_5280) são da Carol, da Tainara e da Leidy e entram em Nossa história, contando por que o projeto nasceu.
+- **Lema:** três palavras: Cuidar, Conectar, Inspirar.
+
+Como borrar rostos: `scripts/borrar_rostos.py` (comandos `marcar` e `borrar`, explicados no próprio arquivo). Por dentro, ele faz isto: detectar rostos com o Vision do macOS (Swift, `VNDetectFaceRectanglesRequest`) na foto inteira e em pedaços ampliados, conferir cada rosto numerado a olho, acrescentar à mão os que escaparem (perfil, rosto pequeno) e borrar com máscara elíptica (`-compose CopyOpacity`). Foto em que não dá para garantir todos os rostos fica de fora. Os arquivos borrados terminam em `-b.jpg`.
+
+As fotos com rosto sem borrar ficaram públicas entre 15:55 e 16:43 de 29/11/2026 e continuam no histórico do git (commits `bea6515` e `66770c3`) até alguém reescrever o histórico.
+
+Ainda falta: os vídeos em Nossa história, tirar a faixa de prévia, levar o visual para um CSS só (página inicial e privacidade) e devolver os formulários e o menu do celular.
 
 ## Regras
 
 - Nunca inventar números, datas, nomes de parceiros, depoimentos ou histórias. Texto que não veio da idealizadora entra como rascunho, marcado com `<!-- RASCUNHO: revisar -->`.
-- Foto de mulher atendida só com autorização de uso de imagem. Na dúvida, perguntar ao Thiago antes de publicar.
+- Rosto de participante ou de terceiro só aparece com termo de autorização assinado; sem termo, borrar (ver Situação). Na dúvida, perguntar ao Thiago antes de publicar.
 - Caminhos sempre relativos (`assets/...`, nunca `/assets/...`): o site roda numa subpasta até o domínio existir.
-- A cursiva (Parisienne) aparece só nas quatro palavras do Início e no rodapé. Botões, contatos e instruções ficam na fonte simples.
+- O lema tem três palavras: Cuidar, Conectar, Inspirar. A cursiva (Parisienne) fica para palavras de destaque e nomes; botões, contatos e instruções ficam na fonte simples.
 - Antes de cada commit: `git add -A` e depois `python3 scripts/checar_site.py` precisa terminar em `OK` (ele acusa arquivo de `site/` fora do git e foto com EXIF). O aviso da chave do Web3Forms é esperado enquanto ela não existir. Ao mexer nos scripts de `scripts/`, rodar também `python3 -m unittest discover -s tests`.
 - O `.gitignore` global do Thiago ignora `*.js`; o `.gitignore` do projeto desfaz isso com `!*.js`. Não remover.
 
