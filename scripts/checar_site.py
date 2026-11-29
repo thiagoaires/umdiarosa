@@ -8,6 +8,7 @@ Sai com 0 e imprime OK quando tudo passa. Senão lista cada problema e sai com 1
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
+import subprocess
 import sys
 
 RAIZ = Path(__file__).resolve().parent.parent / "site"
@@ -73,6 +74,39 @@ class Pagina(HTMLParser):
         self.texto.append(data)
 
 
+def arquivos_no_git(raiz):
+    """Caminhos absolutos dos arquivos rastreados pelo git, ou None fora de um repositório."""
+    try:
+        saida = subprocess.run(
+            ["git", "-C", str(raiz), "ls-files", "-z", "--full-name"],
+            capture_output=True, check=True,
+        ).stdout
+        topo = subprocess.run(
+            ["git", "-C", str(raiz), "rev-parse", "--show-toplevel"],
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return {(Path(topo) / nome).resolve() for nome in saida.decode().split("\0") if nome}
+
+
+def tem_exif(caminho):
+    """True se o JPEG tem um bloco EXIF (APP1), que pode guardar a localização da foto."""
+    dados = caminho.read_bytes()
+    if dados[:2] != b"\xff\xd8":
+        return False
+    i = 2
+    while i + 4 <= len(dados) and dados[i] == 0xFF:
+        marcador = dados[i + 1]
+        if marcador == 0xDA:  # início da imagem comprimida: acabaram os metadados
+            break
+        tamanho = int.from_bytes(dados[i + 2:i + 4], "big")
+        if marcador == 0xE1 and dados[i + 4:i + 10] == b"Exif\x00\x00":
+            return True
+        i += 2 + tamanho
+    return False
+
+
 def eh_externo(url):
     partes = urlsplit(url)
     return bool(partes.scheme) or url.startswith("//")
@@ -80,13 +114,22 @@ def eh_externo(url):
 
 def checar(raiz=RAIZ):
     problemas, avisos = [], []
-    RAIZ = raiz
-    indice = RAIZ / "index.html"
+    indice = raiz / "index.html"
     if not indice.exists():
-        return [f"não existe {indice.relative_to(RAIZ.parent)}"], avisos
+        return [f"não existe {indice.relative_to(raiz.parent)}"], avisos
 
-    for arquivo in sorted(RAIZ.rglob("*.html")):
-        nome = arquivo.relative_to(RAIZ)
+    rastreados = arquivos_no_git(raiz)
+    for arquivo in sorted(raiz.rglob("*")):
+        if not arquivo.is_file() or arquivo.name == ".DS_Store":
+            continue
+        nome = arquivo.relative_to(raiz)
+        if rastreados is not None and arquivo.resolve() not in rastreados:
+            problemas.append(f"{nome}: existe mas não está no git (confira o .gitignore) e não seria publicado")
+        if arquivo.suffix.lower() in {".jpg", ".jpeg"} and tem_exif(arquivo):
+            problemas.append(f"{nome}: foto com metadados EXIF, que podem incluir a localização; use scripts/preparar_foto.py")
+
+    for arquivo in sorted(raiz.rglob("*.html")):
+        nome = arquivo.relative_to(raiz)
         p = Pagina()
         p.feed(arquivo.read_text(encoding="utf-8"))
 

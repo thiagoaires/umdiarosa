@@ -2,3 +2,6 @@
 .claude/settings.local.json
 .playwright-mcp/
 .superpowers/
+
+# O .gitignore global ignora *.js; neste projeto os .js fazem parte do site e dos skills.
+!*.js
