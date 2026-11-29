@@ -78,6 +78,9 @@ a { color: var(--magenta); text-underline-offset: 0.18em; }
 a:hover { color: var(--magenta-escuro); }
 :focus-visible { outline: 3px solid var(--vinho); outline-offset: 3px; border-radius: 4px; }
 strong { font-weight: 600; }
+a[href^="mailto:"] { overflow-wrap: anywhere; }
+/* Itens de grade podem encolher abaixo do conteúdo (evita rolagem lateral no celular). */
+.duas-colunas > *, .ajudar > *, .parceiros > *, .contatos > * { min-width: 0; }
 
 .container { width: min(100% - 2 * var(--margem), var(--largura)); margin-inline: auto; }
 .escondido { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -117,7 +120,7 @@ input.escondido { display: none; }
 .botao:disabled { cursor: progress; opacity: 0.7; }
 .botao--contorno { background: transparent; color: var(--vinho); border-color: var(--vinho); }
 .botao--contorno:hover { background: rgb(122 16 64 / 0.07); color: var(--vinho); }
-.botao--pequeno { min-height: 44px; padding: 0 1.25rem; font-size: 1rem; }
+.botao--pequeno { min-height: 44px; padding: 0 1.25rem; font-size: 1rem; white-space: nowrap; }
 .botoes { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
 .botoes--inicio { justify-content: flex-start; margin-top: 2rem; }
 
@@ -133,6 +136,8 @@ input.escondido { display: none; }
 }
 .topo__linha { display: flex; align-items: center; gap: 0.75rem 1.5rem; min-height: var(--topo); }
 .marca {
+  flex-shrink: 0;
+  max-width: 9.5em;
   margin-right: auto;
   font-family: var(--serif);
   font-size: 1.125rem;
@@ -161,9 +166,8 @@ input.escondido { display: none; }
   cursor: pointer;
 }
 
-@media (max-width: 1179px) {
+@media (max-width: 1279px) {
   .topo__linha { flex-wrap: wrap; }
-  .marca { max-width: 9.5em; }
   .menu { order: 9; flex-basis: 100%; }
   .menu ul { flex-wrap: wrap; gap: 0.25rem 1.25rem; padding-bottom: 0.75rem; }
   .js .topo__menu-botao { display: inline-flex; }
