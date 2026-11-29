@@ -1,6 +1,6 @@
 # Site do Elas Merecem um Dia Rosa — design
 
-29/11/2026. Status: aguardando aprovação.
+29/11/2026. Status: aprovado e publicado no endereço provisório.
 
 ## Intenção
 
