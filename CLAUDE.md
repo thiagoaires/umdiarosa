@@ -84,7 +84,7 @@ Vercel, projeto `elasmerecemumdiarosa` no time "Thiago's projects" (plano Pro, p
 
 - **Domínios no projeto:** `elasmerecemumdiarosa.com.br` (produção) e `www.elasmerecemumdiarosa.com.br` (redireciona com 308 para o domínio sem www).
 - **Mudanças na Vercel** (domínios, configurações, novo projeto) são feitas pelo painel em vercel.com: o conector MCP da Vercel não tem permissão para criar projeto e não enxerga este projeto, e ações sensíveis pedem o código do autenticador do Thiago.
-- **GitHub Pages:** ficou só para o endereço provisório antigo. O workflow `.github/workflows/pages.yml` roda o verificador e publica lá a página de `endereco-antigo/index.html` (como `index.html`, `privacidade.html` e `404.html`), que leva quem abrir https://www.thiagoaires.com/umdiarosa/ para a mesma página no domínio.
+- **GitHub Pages:** ficou só para o endereço provisório antigo. O workflow `.github/workflows/pages.yml` roda o verificador e publica lá a página de `endereco-antigo/index.html` (como `index.html`, `privacidade.html` e `404.html`), que leva quem abrir https://www.thiagoaires.com/umdiarosa/ para a mesma página no domínio. O domínio próprio saiu das configurações do GitHub Pages em 13/12/2026, depois de expirar o cache de 1 hora do DNS antigo: não recolocar. O passo de publicar (`deploy-pages`) às vezes falha por tempo esgotado do lado do GitHub; isso só afeta o endereço antigo, e o push seguinte publica de novo.
 
 ## Formulários
 
