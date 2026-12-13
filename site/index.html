@@ -142,10 +142,8 @@
   <article class="cartao" aria-labelledby="titulo-voluntario">
    <h3 id="titulo-voluntario">Seja voluntário</h3>
    <p>Conte um pouco sobre você e como gostaria de ajudar. A gente entra em contato.</p>
-   <form class="form" action="https://api.web3forms.com/submit" method="post" data-formulario>
-    <input type="hidden" name="access_key" value="COLOQUE_A_CHAVE_DO_WEB3FORMS">
-    <input type="hidden" name="subject" value="Novo voluntário pelo site">
-    <input type="hidden" name="from_name" value="Site Elas Merecem um Dia Rosa">
+   <form class="form" action="api/contato" method="post" data-formulario>
+    <input type="hidden" name="formulario" value="voluntario">
     <input type="checkbox" name="botcheck" class="escondido" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="campo"><label for="v-nome">Nome</label><input id="v-nome" name="Nome" type="text" autocomplete="name" required></div>
     <div class="campos-lado">
@@ -177,10 +175,8 @@
  <article class="cartao proposta" id="proposta" aria-labelledby="titulo-proposta">
   <h3 id="titulo-proposta">Proposta de parceria</h3>
   <p>Conte quem é a sua empresa ou instituição e como quer caminhar com a gente.</p>
-  <form class="form" action="https://api.web3forms.com/submit" method="post" data-formulario>
-   <input type="hidden" name="access_key" value="COLOQUE_A_CHAVE_DO_WEB3FORMS">
-   <input type="hidden" name="subject" value="Nova proposta de parceria pelo site">
-   <input type="hidden" name="from_name" value="Site Elas Merecem um Dia Rosa">
+  <form class="form" action="api/contato" method="post" data-formulario>
+   <input type="hidden" name="formulario" value="parceria">
    <input type="checkbox" name="botcheck" class="escondido" tabindex="-1" autocomplete="off" aria-hidden="true">
    <div class="campos-lado">
     <div class="campo"><label for="p-empresa">Nome da empresa ou instituição</label><input id="p-empresa" name="Empresa" type="text" autocomplete="organization" required></div>

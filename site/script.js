@@ -1,8 +1,7 @@
 // Elas Merecem um Dia Rosa: menu do celular, cópia do PIX e envio dos formulários.
 // Sem JavaScript o site continua funcionando: o menu aparece como lista e os
-// formulários são enviados direto para o Web3Forms.
+// formulários são enviados direto para api/contato, que manda o e-mail (ver api/contato.js).
 
-const CHAVE_PLACEHOLDER = "COLOQUE_A_CHAVE_DO_WEB3FORMS";
 const EMAIL = "elasmerecemumdiarosa@gmail.com";
 
 function iniciarMenu() {
@@ -64,11 +63,6 @@ function iniciarFormularios() {
     form.addEventListener("submit", async (evento) => {
       evento.preventDefault();
 
-      if (form.elements.access_key.value === CHAVE_PLACEHOLDER) {
-        anunciar(aviso, `O formulário ainda não está ativo. Escreva para ${EMAIL}.`, "erro");
-        return;
-      }
-
       const textoDoBotao = botao.textContent;
       botao.disabled = true;
       botao.textContent = "Enviando…";
@@ -81,13 +75,18 @@ function iniciarFormularios() {
           body: new FormData(form),
         });
         const dados = await resposta.json().catch(() => ({}));
+        // 400: faltou ou sobrou algo no que a pessoa preencheu; a mensagem do servidor diz o quê.
+        if (resposta.status === 400 && dados.message) {
+          anunciar(aviso, dados.message, "erro");
+          return;
+        }
         if (!resposta.ok || !dados.success) throw new Error("servico");
         form.reset();
         anunciar(aviso, "Recebemos sua mensagem. Obrigada! Vamos responder pelo e-mail que você informou.", "ok");
       } catch (erro) {
         const motivo = erro instanceof TypeError
           ? "A mensagem não foi enviada porque a conexão com a internet falhou."
-          : "A mensagem não foi enviada por um erro no serviço de formulários.";
+          : "A mensagem não foi enviada por um erro no serviço de e-mail.";
         anunciar(aviso, `${motivo} Tente de novo ou escreva para ${EMAIL}.`, "erro");
       } finally {
         botao.disabled = false;

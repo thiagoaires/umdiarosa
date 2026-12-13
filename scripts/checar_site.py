@@ -24,8 +24,8 @@ IDS_OBRIGATORIOS = [
     "contato",
 ]
 EMAIL_PIX = "elasmerecemumdiarosa@gmail.com"
-ACAO_FORM = "https://api.web3forms.com/submit"
-CHAVE_PLACEHOLDER = "COLOQUE_A_CHAVE_DO_WEB3FORMS"
+ACAO_FORM = "api/contato"  # Vercel Function em site/api/contato.js, que manda o e-mail pelo Resend
+TIPOS_DE_FORMULARIO = {"voluntario", "parceria"}
 ATRIBUTOS_DE_ARQUIVO = {"src", "href", "poster"}
 
 
@@ -162,11 +162,14 @@ def checar(raiz=RAIZ):
                 problemas.append(f"{nome}: formulário {i} precisa de action={ACAO_FORM}")
             if f["method"] != "post":
                 problemas.append(f'{nome}: formulário {i} precisa de method="post"')
-            for campo in ("access_key", "botcheck"):
+            for campo in ("formulario", "botcheck"):
                 if campo not in f["inputs"]:
                     problemas.append(f"{nome}: formulário {i} sem o campo {campo}")
-            if f["inputs"].get("access_key") == CHAVE_PLACEHOLDER:
-                avisos.append(f"{nome}: formulário {i} ainda usa a chave placeholder do Web3Forms")
+            if "formulario" in f["inputs"] and f["inputs"]["formulario"] not in TIPOS_DE_FORMULARIO:
+                problemas.append(f"{nome}: formulário {i} com formulario={f['inputs']['formulario']!r}; "
+                                 f"api/contato.js só conhece {sorted(TIPOS_DE_FORMULARIO)}")
+        if p.forms and not (arquivo.parent / (ACAO_FORM + ".js")).exists():
+            problemas.append(f"{nome}: os formulários enviam para {ACAO_FORM}, mas {ACAO_FORM}.js não existe")
 
         if nome == Path("index.html"):
             for id_ in IDS_OBRIGATORIOS:

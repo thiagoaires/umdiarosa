@@ -2,11 +2,11 @@
 
 Site estático do projeto social Elas Merecem um Dia Rosa. A idealizadora manda o material (textos, fotos, balanços) e o Thiago pede a atualização ao Claude nesta pasta. Não há CMS.
 
-- Repositório: `thiagoaires/umdiarosa` (público). Cada push em `main` publica pelo GitHub Actions (`.github/workflows/pages.yml`).
+- Repositório: `thiagoaires/umdiarosa` (público). Cada push em `main` publica pela Vercel (ver "Hospedagem").
 - Endereço: https://elasmerecemumdiarosa.com.br/ (ver "Domínio"). O endereço provisório antigo, https://www.thiagoaires.com/umdiarosa/, redireciona para ele.
 - Desenho aprovado: `docs/superpowers/specs/2026-11-29-site-design.md`. Direção visual: `design-landing-page.md`.
 
-## Situação em 29/11/2026: versão final no ar (domínio próprio desde 13/12/2026)
+## Situação em 29/11/2026: versão final no ar (domínio próprio e hospedagem na Vercel desde 13/12/2026)
 
 Visual "A com as seções da B", escolhido pelo Thiago no visual companion (maquetes em `.superpowers/brainstorm/`). Todo o CSS fica em `site/styles.css`, usado pelas duas páginas. Seções da página inicial: `#inicio`, Ela cuida de tantos universos, `#nossa-historia` (relato tirado dos vídeos), `#por-que-nasceu` (vídeos), `#o-projeto`, `#nossas-acoes` (inclui o próximo evento, "Elas Merecem Celebrar"), `#prestacao-de-contas`, `#como-ajudar` (PIX, Doe produtos, formulário de voluntário), `#parceiros` (convite e formulário `#proposta`) e `#contato` (rodapé). O menu do celular abre pelo botão "Menu" (`script.js`).
 
@@ -19,7 +19,7 @@ Como borrar rostos: `scripts/borrar_rostos.py` (comandos `marcar` e `borrar`, ex
 
 As fotos com rosto sem borrar ficaram públicas entre 15:55 e 16:43 de 29/11/2026. Em 29/11 o histórico foi reescrito (`git filter-branch`, com autorização do Thiago) e enviado à força, e os artefatos de publicação com essas fotos foram apagados. Os commits antigos (`bea6515`, `66770c3`, `b754a07`, `720d208`, `3279ea9`) ainda podem ser abertos pelo endereço exato até o suporte do GitHub limpá-los ou o repositório ser recriado.
 
-Ainda falta: chave do Web3Forms (os formulários avisam que não estão ativos), confirmar com a idealizadora a lista de doações do "Elas Merecem Celebrar" (tirada da conversa dela com o ChatGPT) e o primeiro balanço do mês.
+Ainda falta: confirmar com a idealizadora a lista de doações do "Elas Merecem Celebrar" (tirada da conversa dela com o ChatGPT) e o primeiro balanço do mês.
 
 ## Regras
 
@@ -27,7 +27,7 @@ Ainda falta: chave do Web3Forms (os formulários avisam que não estão ativos),
 - Rosto de participante ou de terceiro só aparece com termo de autorização assinado; sem termo, borrar (ver Situação). Na dúvida, perguntar ao Thiago antes de publicar.
 - Caminhos sempre relativos (`assets/...`, nunca `/assets/...`): o verificador recusa caminho absoluto, e assim o site funciona tanto no domínio quanto numa subpasta.
 - O lema tem três palavras: Cuidar, Conectar, Inspirar. A cursiva (Parisienne) fica para palavras de destaque e nomes; botões, contatos e instruções ficam na fonte simples.
-- Antes de cada commit: `git add -A` e depois `python3 scripts/checar_site.py` precisa terminar em `OK` (ele acusa arquivo de `site/` fora do git e foto com EXIF). O aviso da chave do Web3Forms é esperado enquanto ela não existir. Ao mexer nos scripts de `scripts/`, rodar também `python3 -m unittest discover -s tests`.
+- Antes de cada commit: `git add -A` e depois `python3 scripts/checar_site.py` precisa terminar em `OK` (ele acusa arquivo de `site/` fora do git e foto com EXIF). Ao mexer nos scripts de `scripts/`, rodar também `python3 -m unittest discover -s tests`.
 - O `.gitignore` global do Thiago ignora `*.js`; o `.gitignore` do projeto desfaz isso com `!*.js`. Não remover.
 
 ## Arquivos
@@ -36,6 +36,7 @@ Ainda falta: chave do Web3Forms (os formulários avisam que não estão ativos),
 - `site/privacidade.html` — política de privacidade.
 - `site/styles.css` — todos os estilos; cores e medidas em `:root`.
 - `site/script.js` — menu do celular, botão "Copiar PIX" e envio dos formulários.
+- `site/api/contato.js` — Vercel Function que recebe os dois formulários e manda o e-mail (ver "Formulários").
 - `site/assets/` — fontes, aquarela, coração, imagem de compartilhamento (`og.jpg`) e, quando houver, `fotos/`, `balancos/`, `parceiros/`.
 - `scripts/checar_site.py` — verificador; `scripts/preparar_foto.py` — prepara fotos; `scripts/og.html` — gera `og.jpg` (servir a raiz do repositório, capturar em 1200×630 e passar pelo `preparar_foto.py`).
 - `tests/` — testes das ferramentas (`python3 -m unittest discover -s tests`; usam o `sips`, então só rodam no Mac).
@@ -66,26 +67,43 @@ Toda `<img>` leva `alt` descrevendo a cena, `width` e `height` reais e `loading=
 
 **Logos de parceiros:** em `site/assets/parceiros/`, listados no ponto marcado LOGOS da seção `#parceiros`, cada um com `alt` igual ao nome da empresa.
 
-**Chave do Web3Forms:** quando chegar, trocar `COLOQUE_A_CHAVE_DO_WEB3FORMS` pela chave nos dois formulários de `site/index.html`, publicar e fazer um envio de teste de cada formulário no site publicado.
+**Formulários:** campo novo ou renomeado em `site/index.html` precisa entrar também na lista `campos` do formulário em `site/api/contato.js`, senão não aparece no e-mail. Depois de publicar, fazer um envio de teste de cada formulário no site publicado.
 
 **Publicar:**
 
 ```sh
 git add -A && python3 scripts/checar_site.py && git commit -m "..." && git push
-gh run watch --repo thiagoaires/umdiarosa   # acompanhar até terminar
+gh api repos/thiagoaires/umdiarosa/commits/main/status --jq '.statuses[] | {context, state, target_url}'   # Vercel: repetir até "success"
 ```
+
+A Vercel publica mesmo que o verificador falhe; por isso ele roda antes do commit. Depois do push, conferir https://elasmerecemumdiarosa.com.br/ no navegador.
+
+## Hospedagem
+
+Vercel, projeto `elasmerecemumdiarosa` no time "Thiago's projects" (plano Pro, pago pelo Thiago; o mesmo time hospeda os sites do Dr. Vitor). Ligado ao repositório: cada push em `main` publica a pasta `site/` em produção, sem etapa de build. Endereço da Vercel: https://elasmerecemumdiarosa.vercel.app/.
+
+- **Domínios no projeto:** `elasmerecemumdiarosa.com.br` (produção) e `www.elasmerecemumdiarosa.com.br` (redireciona com 308 para o domínio sem www).
+- **Mudanças na Vercel** (domínios, configurações, novo projeto) são feitas pelo painel em vercel.com: o conector MCP da Vercel não tem permissão para criar projeto e não enxerga este projeto, e ações sensíveis pedem o código do autenticador do Thiago.
+- **GitHub Pages:** ficou só para o endereço provisório antigo. O workflow `.github/workflows/pages.yml` roda o verificador e publica lá a página de `endereco-antigo/index.html` (como `index.html`, `privacidade.html` e `404.html`), que leva quem abrir https://www.thiagoaires.com/umdiarosa/ para a mesma página no domínio.
+
+## Formulários
+
+Os dois formulários (voluntário, com `formulario=voluntario`, e proposta de parceria, com `formulario=parceria`) enviam para `api/contato`, a Vercel Function `site/api/contato.js`. Ela confere os campos, ignora quem marca o campo escondido `botcheck` (robôs) e manda um e-mail para elasmerecemumdiarosa@gmail.com pelo Resend, de `site@elasmerecemumdiarosa.com.br`, com "Responder" indo para o e-mail de quem preencheu. Erros de envio aparecem nos logs da função, no painel da Vercel.
+
+- **Resend:** integração do Marketplace da Vercel no time "Thiago's projects", recurso `elasmerecem-email` (plano gratuito: 3.000 e-mails por mês, 100 por dia; região São Paulo), ligado ao projeto, que recebe `RESEND_API_KEY` e `RESEND_EMAIL_DOMAIN` (Production e Preview). O recurso `vitor-nunes-email`, na mesma integração, é do Dr. Vitor: não mexer. Painel: Vercel → Integrations → Resend, ou resend.com (conta "makarrao").
+- **Domínio no Resend:** `elasmerecemumdiarosa.com.br`, verificado pelos registros do DNS listados em "Domínio".
+- **Testar sem mandar e-mail:** `site/api/contato.js` roda no Node 24 com `fetch` simulado (o teste usado em 13/12/2026 não ficou no repositório).
 
 ## Domínio
 
 `elasmerecemumdiarosa.com.br`, registrado no Registro.br em 12/12/2026 no CPF do Thiago (conta THASI425), sem provedor de serviços. Vence em 12/12/2027: a renovação é paga direto no Registro.br.
 
-- **DNS:** servidores do próprio Registro.br, no modo avançado (zona editada no painel do domínio, em "Configurar zona DNS"). Registros: A `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; AAAA `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`; CNAME `www` → `thiagoaires.github.io`; TXT `_github-pages-challenge-thiagoaires` (verificação do GitHub; não apagar).
-- **GitHub:** domínio verificado na conta (Settings → Pages → Verified domains) e ligado ao repositório com `gh api -X PUT repos/thiagoaires/umdiarosa/pages -f cname=elasmerecemumdiarosa.com.br`. O `www` e o endereço antigo redirecionam para o domínio.
+- **DNS:** servidores do próprio Registro.br, no modo avançado (zona editada no painel do domínio, em "Configurar zona DNS"). Registros, como a Vercel pediu: A `216.150.1.1`; CNAME `www` → `21264f9bf5f5c625.vercel-dns-016.com`; e TXT `_github-pages-challenge-thiagoaires` (verificação do domínio na conta do GitHub, que impede outra conta de usá-lo no GitHub Pages; não apagar). Sem AAAA. Para o Resend mandar e-mail (incluídos em 13/12/2026; não apagar): TXT `resend._domainkey` (chave DKIM, `p=MIGf…AQAB`), CNAME `send` → `send.forge.rmta.net`, CNAME `rsend` → `rsend-sae1.forge.rmta.net` e TXT `_dmarc` → `v=DMARC1; p=none;`. O Registro.br recusa trocar um CNAME numa vez só ("Conflito em Record CNAME"): apagar o antigo, salvar, e só então incluir o novo.
+- **Até 13/12/2026** o domínio apontava para o GitHub Pages: 4 A `185.199.108-111.153`, 4 AAAA `2606:50c0:8000-8003::153` e CNAME `www` → `thiagoaires.github.io`.
 - **No site:** `og:url`, `og:image` e `<link rel="canonical">` apontam para `https://elasmerecemumdiarosa.com.br/`. O `noindex` saiu das duas páginas e o `robots.txt` do `thiagoaires/thiagoaires.github.io`, que só valia para o endereço provisório, foi apagado.
 
 ## Pendências (conferir antes de dizer que algo está pronto)
 
-- Chave do Web3Forms (cadastro em web3forms.com com o Gmail do projeto).
 - Textos de Nossa História e O Projeto (hoje rascunhos), fotos, vídeos, logo e a primeira imagem de balanço.
 - Nome e cidade de quem recebe o PIX: aparecem para quem paga e permitem gerar o QR code do PIX.
 - WhatsApp de contato, se quiserem.
