@@ -90,8 +90,8 @@ Vercel, projeto `elasmerecemumdiarosa` no time "Thiago's projects" (plano Pro, p
 
 Os dois formulários (voluntário, com `formulario=voluntario`, e proposta de parceria, com `formulario=parceria`) enviam para `api/contato`, a Vercel Function `site/api/contato.js`. Ela confere os campos, ignora quem marca o campo escondido `botcheck` (robôs) e manda um e-mail para elasmerecemumdiarosa@gmail.com pelo Resend, de `site@elasmerecemumdiarosa.com.br`, com "Responder" indo para o e-mail de quem preencheu. Erros de envio aparecem nos logs da função, no painel da Vercel.
 
-- **Resend:** integração do Marketplace da Vercel no time "Thiago's projects", recurso `elasmerecem-email` (plano gratuito: 3.000 e-mails por mês, 100 por dia; região São Paulo), ligado ao projeto, que recebe `RESEND_API_KEY` e `RESEND_EMAIL_DOMAIN` (Production e Preview). O recurso `vitor-nunes-email`, na mesma integração, é do Dr. Vitor: não mexer. Painel: Vercel → Integrations → Resend, ou resend.com (conta "makarrao").
-- **Domínio no Resend:** `elasmerecemumdiarosa.com.br`, verificado pelos registros do DNS listados em "Domínio".
+- **Resend:** integração do Marketplace da Vercel no time "Thiago's projects", recurso `elasmerecem-email` (plano gratuito: 3.000 e-mails por mês, 100 por dia; região São Paulo), ligado ao projeto, que recebe `RESEND_API_KEY` e `RESEND_EMAIL_DOMAIN` (Production e Preview). O recurso `vitor-nunes-email`, na mesma integração, é do Dr. Vitor: não mexer. Os dois ficam na mesma conta do Resend ("makarrao"), que lista os e-mails dos dois sites e divide entre eles o limite do plano gratuito. Painel: Vercel → Integrations → Resend, ou resend.com, em Emails (cada envio, com o status "Delivered" quando o Gmail aceitou).
+- **Domínio no Resend:** `elasmerecemumdiarosa.com.br`, verificado em 13/12/2026 pelos registros do DNS listados em "Domínio". No mesmo dia, um envio de teste de cada formulário no site publicado chegou ao Gmail do projeto.
 - **Testar sem mandar e-mail:** `site/api/contato.js` roda no Node 24 com `fetch` simulado (o teste usado em 13/12/2026 não ficou no repositório).
 
 ## Domínio
