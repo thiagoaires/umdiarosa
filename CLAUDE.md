@@ -3,10 +3,10 @@
 Site estático do projeto social Elas Merecem um Dia Rosa. A idealizadora manda o material (textos, fotos, balanços) e o Thiago pede a atualização ao Claude nesta pasta. Não há CMS.
 
 - Repositório: `thiagoaires/umdiarosa` (público). Cada push em `main` publica pelo GitHub Actions (`.github/workflows/pages.yml`).
-- Endereço provisório: https://www.thiagoaires.com/umdiarosa/ — o domínio `umdiarosa.com.br` ainda não foi registrado.
+- Endereço: https://elasmerecemumdiarosa.com.br/ (ver "Domínio"). O endereço provisório antigo, https://www.thiagoaires.com/umdiarosa/, redireciona para ele.
 - Desenho aprovado: `docs/superpowers/specs/2026-11-29-site-design.md`. Direção visual: `design-landing-page.md`.
 
-## Situação em 29/11/2026: versão final no ar (endereço provisório)
+## Situação em 29/11/2026: versão final no ar (domínio próprio desde 13/12/2026)
 
 Visual "A com as seções da B", escolhido pelo Thiago no visual companion (maquetes em `.superpowers/brainstorm/`). Todo o CSS fica em `site/styles.css`, usado pelas duas páginas. Seções da página inicial: `#inicio`, Ela cuida de tantos universos, `#nossa-historia` (relato tirado dos vídeos), `#por-que-nasceu` (vídeos), `#o-projeto`, `#nossas-acoes` (inclui o próximo evento, "Elas Merecem Celebrar"), `#prestacao-de-contas`, `#como-ajudar` (PIX, Doe produtos, formulário de voluntário), `#parceiros` (convite e formulário `#proposta`) e `#contato` (rodapé). O menu do celular abre pelo botão "Menu" (`script.js`).
 
@@ -25,7 +25,7 @@ Ainda falta: chave do Web3Forms (os formulários avisam que não estão ativos),
 
 - Nunca inventar números, datas, nomes de parceiros, depoimentos ou histórias. Texto que não veio da idealizadora entra como rascunho, marcado com `<!-- RASCUNHO: revisar -->`.
 - Rosto de participante ou de terceiro só aparece com termo de autorização assinado; sem termo, borrar (ver Situação). Na dúvida, perguntar ao Thiago antes de publicar.
-- Caminhos sempre relativos (`assets/...`, nunca `/assets/...`): o site roda numa subpasta até o domínio existir.
+- Caminhos sempre relativos (`assets/...`, nunca `/assets/...`): o verificador recusa caminho absoluto, e assim o site funciona tanto no domínio quanto numa subpasta.
 - O lema tem três palavras: Cuidar, Conectar, Inspirar. A cursiva (Parisienne) fica para palavras de destaque e nomes; botões, contatos e instruções ficam na fonte simples.
 - Antes de cada commit: `git add -A` e depois `python3 scripts/checar_site.py` precisa terminar em `OK` (ele acusa arquivo de `site/` fora do git e foto com EXIF). O aviso da chave do Web3Forms é esperado enquanto ela não existir. Ao mexer nos scripts de `scripts/`, rodar também `python3 -m unittest discover -s tests`.
 - O `.gitignore` global do Thiago ignora `*.js`; o `.gitignore` do projeto desfaz isso com `!*.js`. Não remover.
@@ -75,12 +75,13 @@ git add -A && python3 scripts/checar_site.py && git commit -m "..." && git push
 gh run watch --repo thiagoaires/umdiarosa   # acompanhar até terminar
 ```
 
-## Quando o domínio umdiarosa.com.br for registrado
+## Domínio
 
-1. No registro.br, apontar o DNS para o GitHub Pages: registros A `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; AAAA `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`; CNAME `www` → `thiagoaires.github.io`.
-2. Verificar o domínio na conta do GitHub (Settings → Pages → verified domains) para ninguém mais usá-lo.
-3. `gh api -X PUT repos/thiagoaires/umdiarosa/pages -f cname=umdiarosa.com.br`, esperar o certificado e ligar `https_enforced`.
-4. No site: apagar `<meta name="robots" content="noindex, noimageindex">` das duas páginas, tirar a regra `Disallow: /umdiarosa/assets/` do `robots.txt` do repositório `thiagoaires/thiagoaires.github.io` (ela só vale para o endereço provisório), trocar `og:url` e `og:image` para `https://umdiarosa.com.br/...` e acrescentar `<link rel="canonical" href="https://umdiarosa.com.br/">`.
+`elasmerecemumdiarosa.com.br`, registrado no Registro.br em 12/12/2026 no CPF do Thiago (conta THASI425), sem provedor de serviços. Vence em 12/12/2027: a renovação é paga direto no Registro.br.
+
+- **DNS:** servidores do próprio Registro.br, no modo avançado (zona editada no painel do domínio, em "Configurar zona DNS"). Registros: A `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; AAAA `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`; CNAME `www` → `thiagoaires.github.io`; TXT `_github-pages-challenge-thiagoaires` (verificação do GitHub; não apagar).
+- **GitHub:** domínio verificado na conta (Settings → Pages → Verified domains) e ligado ao repositório com `gh api -X PUT repos/thiagoaires/umdiarosa/pages -f cname=elasmerecemumdiarosa.com.br`. O `www` e o endereço antigo redirecionam para o domínio.
+- **No site:** `og:url`, `og:image` e `<link rel="canonical">` apontam para `https://elasmerecemumdiarosa.com.br/`. O `noindex` saiu das duas páginas e o `robots.txt` do `thiagoaires/thiagoaires.github.io`, que só valia para o endereço provisório, foi apagado.
 
 ## Pendências (conferir antes de dizer que algo está pronto)
 
