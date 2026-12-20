@@ -97,7 +97,7 @@ input.escondido { display: none; }
 .hero p { margin: 18px 0 26px; font-size: 19px; max-width: 30em; }
 .hero .b { display: flex; gap: 12px; flex-wrap: wrap; }
 .hero figure { position: relative; }
-.hero figure img { border-radius: 28px; box-shadow: 0 30px 60px -30px rgba(125, 15, 63, .5); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+.hero figure img { border-radius: 28px; box-shadow: 0 30px 60px -30px rgba(125, 15, 63, .5); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; height: auto; }
 .hero figure .tag { position: absolute; left: -18px; bottom: 28px; background: #fff; border-radius: 18px; padding: 12px 18px; box-shadow: 0 12px 30px -12px rgba(125, 15, 63, .35); font-size: 14px; }
 .hero figure .tag b { display: block; font-family: var(--serif); font-size: 19px; color: var(--vinho); }
 
@@ -233,6 +233,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .parc .box { display: grid; grid-template-columns: 2fr 3fr; border-radius: 32px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px -40px rgba(125, 15, 63, .55); }
 .parc .box > * { min-width: 0; }
 .parc .box img { height: 100%; width: 100%; object-fit: cover; }
+/* Convite em imagem (card com texto): aparece inteiro, com fundo da cor das bordas dele. */
+.parc .box img.convite { object-fit: contain; background: #f8f2f6; }
+@media (max-width: 960px) {
+  .parc .box { grid-template-columns: 1fr; }
+  .parc .box img.convite { width: min(100%, 460px); height: auto; aspect-ratio: auto; justify-self: center; }
+}
 .parc .t { padding: 44px; }
 .parc h2 { font-family: var(--serif); font-weight: 500; font-size: 38px; color: var(--vinho); line-height: 1.1; margin-bottom: 14px; }
 .possibilidades { list-style: none; padding: 0; margin: 16px 0 22px; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -314,6 +320,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
   .cartao { padding: 22px; }
   .campos-lado { grid-template-columns: 1fr; }
   .parc .box img { height: auto; aspect-ratio: 16 / 10; }
+  .parc .box img.convite { aspect-ratio: 1; }
   .parc .t { padding: 26px; }
   .parc h2 { font-size: 28px; }
   .documento h1 { font-size: 34px; }
