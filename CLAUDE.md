@@ -8,7 +8,7 @@ Site estático do projeto social Elas Merecem um Dia Rosa. A idealizadora manda 
 
 ## Situação em 29/11/2026: versão final no ar (domínio próprio e hospedagem na Vercel desde 13/12/2026)
 
-Visual "A com as seções da B", escolhido pelo Thiago no visual companion (maquetes em `.superpowers/brainstorm/`). Todo o CSS fica em `site/styles.css`, usado pelas duas páginas. Seções da página inicial: `#inicio`, Ela cuida de tantos universos, `#nossa-historia` (relato tirado dos vídeos), `#por-que-nasceu` (vídeos), `#o-projeto`, `#nossas-acoes` (inclui o próximo evento, "Elas Merecem Celebrar"), `#prestacao-de-contas`, `#como-ajudar` (PIX, Doe produtos, formulário de voluntário), `#parceiros` (convite e formulário `#proposta`) e `#contato` (rodapé). O menu do celular abre pelo botão "Menu" (`script.js`).
+Visual "A com as seções da B", escolhido pelo Thiago no visual companion (maquetes em `.superpowers/brainstorm/`). Todo o CSS fica em `site/styles.css`, usado pelas duas páginas. Seções da página inicial: `#inicio`, Ela cuida de tantos universos, `#nossa-historia` (relato tirado dos vídeos), `#por-que-nasceu` (vídeos), `#o-projeto`, `#nossas-acoes` (Outubro Rosa, palestra na BroadTec, os dois dias do "Elas Merecem Celebrar" e a faixa do Instagram), `#prestacao-de-contas`, `#como-ajudar` (PIX, Doe produtos, formulário de voluntário), `#parceiros` (convite e formulário `#proposta`) e `#contato` (rodapé). O menu do celular abre pelo botão "Menu" (`script.js`).
 
 Respostas da idealizadora (29/11/2026):
 - **Fotos:** nenhuma pessoa além da Tainara e da Carol tem autorização de uso de imagem. Todo rosto de participante ou de terceiro (inclusive funcionários de empresas parceiras) é borrado antes de publicar. Ela vai começar a colher o termo de autorização no próximo encontro e talvez consiga algumas da ação anterior.
@@ -19,12 +19,16 @@ Como borrar rostos: `scripts/borrar_rostos.py` (comandos `marcar` e `borrar`, ex
 
 As fotos com rosto sem borrar ficaram públicas entre 15:55 e 16:43 de 29/11/2026. Em 29/11 o histórico foi reescrito (`git filter-branch`, com autorização do Thiago) e enviado à força, e os artefatos de publicação com essas fotos foram apagados. Os commits antigos (`bea6515`, `66770c3`, `b754a07`, `720d208`, `3279ea9`) ainda podem ser abertos pelo endereço exato até o suporte do GitHub limpá-los ou o repositório ser recriado.
 
-Ainda falta: confirmar com a idealizadora a lista de doações do "Elas Merecem Celebrar" (tirada da conversa dela com o ChatGPT) e o primeiro balanço do mês.
+Ainda falta: o primeiro balanço do mês.
+
+**Atualização de 20/12/2026** (pedido da idealizadora, repassado pelo Thiago): todas as pessoas nas fotos das ações de outubro (Outubro Rosa, 23/10) e de dezembro (Elas Merecem Celebrar, 04/12 no Monte Azul e 10/12 no Lar Divina Misericórdia) têm direito de uso de imagem. As fotos de outubro voltaram sem borrão (os arquivos `-b.jpg` saíram) e as de dezembro entraram sem borrar, em álbuns (`ul.album`) dentro de `#nossas-acoes`. O cartão "Em breve" e a chamada de doações para o Elas Merecem Celebrar saíram, porque os dois dias já aconteceram. O Instagram ganhou um item no menu (`.nav-insta`) e uma faixa no fim de `#nossas-acoes` (`.insta-faixa`).
+
+Pedidos da mesma lista que esperam a pasta "site" no Drive (em 20/12 ela não existia): trocar a primeira foto do topo (`#inicio`; ao trocar, rever a etiqueta "Outubro Rosa, 23 de outubro de 2026"), trocar os três vídeos pelos editados (refazer capas e legendas, ver "Vídeos") e pôr a imagem enviada no convite aos parceiros (hoje `sacola.jpg`).
 
 ## Regras
 
 - Nunca inventar números, datas, nomes de parceiros, depoimentos ou histórias. Texto que não veio da idealizadora entra como rascunho, marcado com `<!-- RASCUNHO: revisar -->`.
-- Rosto de participante ou de terceiro só aparece com termo de autorização assinado; sem termo, borrar (ver Situação). Na dúvida, perguntar ao Thiago antes de publicar.
+- Rosto de participante ou de terceiro só aparece com termo de autorização assinado; sem termo, borrar (ver Situação). As ações de outubro e dezembro de 2026 estão autorizadas. Na dúvida, perguntar ao Thiago antes de publicar.
 - Caminhos sempre relativos (`assets/...`, nunca `/assets/...`): o verificador recusa caminho absoluto, e assim o site funciona tanto no domínio quanto numa subpasta.
 - O lema tem três palavras: Cuidar, Conectar, Inspirar. A cursiva (Parisienne) fica para palavras de destaque e nomes; botões, contatos e instruções ficam na fonte simples.
 - Antes de cada commit: `git add -A` e depois `python3 scripts/checar_site.py` precisa terminar em `OK` (ele acusa arquivo de `site/` fora do git e foto com EXIF). Ao mexer nos scripts de `scripts/`, rodar também `python3 -m unittest discover -s tests`.
@@ -59,7 +63,9 @@ Cada comando imprime o `width` e o `height` para colar na `<img>`.
 Toda `<img>` leva `alt` descrevendo a cena, `width` e `height` reais e `loading="lazy"` (menos a primeira da página).
 
 - **O projeto:** trocar o bloco `.foto-reservada` pelo `<img class="foto">` indicado no comentário FOTO.
-- **Nossas ações:** usar a estrutura do comentário ÁLBUM (`<ul class="album">`, miniatura com link para a foto grande) e manter a linha "Uso de imagem autorizado." O parágrafo e o botão do Instagram podem continuar.
+- **Nossas ações:** cada ação é um `<article class="evento">`. Para um álbum, copiar um dos de dezembro: `<ul class="album">` com 9 fotos, a primeira em destaque (2×2), cada miniatura (`-p.jpg`, `--maximo 800`) com link para a foto grande; com 9 fotos a grade fecha certinho em 6, 4 e 3 colunas. Manter a linha "Uso de imagem autorizado." depois dos eventos e a faixa do Instagram no fim.
+
+**Material no Drive:** a idealizadora sobe tudo na pasta "Elas Merecem" (https://drive.google.com/drive/folders/1odYQaYoTRl_SYlXIDcbU7wMSKex3bj-Y), uma subpasta por ação. O conector do Google Drive baixa arquivo por arquivo (`download_file_content`): HEIC chega como `.bin` sem passar pelo contexto e JPEG chega como imagem, então para muitas fotos dividir entre agentes, salvar fora do repositório e escolher por folhas de contato (`magick montage`).
 
 **Balanço do mês:** salvar como `site/assets/balancos/AAAA-MM.jpg` com o `preparar_foto.py`. Usar a estrutura do comentário BALANÇO: a imagem do mês mais recente em destaque, com `alt` transcrevendo os números principais (o que entrou e como foi usado), e o mês anterior passando para a lista "Meses anteriores".
 

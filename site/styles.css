@@ -156,6 +156,33 @@ input.escondido { display: none; }
 .gal img { aspect-ratio: 1; object-fit: cover; width: 100%; border-radius: 16px; }
 .gal.q3 { grid-template-columns: 2fr 1fr 1fr; }
 .gal.q3 img { aspect-ratio: auto; height: 200px; }
+/* Álbum: a primeira foto em destaque (2×2) e oito menores; preenche 6, 4 ou 3 colunas sem sobrar espaço. */
+.album { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.album li:first-child { grid-column: span 2; grid-row: span 2; }
+.album a { display: block; border-radius: 16px; overflow: hidden; }
+.album img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transition: transform .25s ease; }
+.album a:hover img { transform: scale(1.04); }
+.album a:focus-visible { outline-offset: 2px; }
+.nota-imagem { margin-top: 16px; text-align: center; font-size: 14.5px; }
+@media (max-width: 1100px) { .album { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .album img { transition: none; } }
+
+/* Instagram em destaque: item do menu e faixa no fim de Nossas ações */
+.top nav .nav-insta { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--mag2); }
+.nav-insta svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; }
+.nav-insta .ponto { fill: currentColor; stroke: none; }
+.insta-faixa { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; padding: 28px 32px; border-radius: 30px; background: linear-gradient(100deg, var(--mag), var(--vinho)); color: #fff; box-shadow: var(--sombra); }
+.insta-faixa > svg { width: 68px; height: 68px; flex: none; }
+.insta-faixa .fundo { fill: #fff; }
+.insta-faixa .traco { fill: none; stroke: var(--mag2); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.insta-faixa .ponto { fill: var(--mag2); }
+.insta-faixa > div { flex: 1 1 20rem; min-width: 0; }
+.insta-faixa h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1.2; }
+.insta-faixa p { margin-top: 4px; }
+.insta-faixa a:not(.btn) { color: #fff; font-weight: 700; overflow-wrap: anywhere; }
+.insta-faixa .btn { background: #fff; color: var(--mag2); box-shadow: none; }
+.insta-faixa .btn:hover { background: var(--rosa); color: var(--vinho); }
+.insta-faixa :focus-visible { outline-color: #fff; }
 
 /* Prestação de contas */
 .contas { padding: 70px 0; }
@@ -277,6 +304,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
   .gal.q3 { grid-template-columns: 1fr 1fr; }
   .gal.q3 img { height: 130px; }
   .gal.q3 img:first-child { grid-column: 1 / -1; height: 190px; }
+  .album { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .album a { border-radius: 12px; }
+  .insta-faixa { padding: 22px; border-radius: 24px; text-align: center; justify-content: center; }
+  .insta-faixa > svg { width: 56px; height: 56px; }
+  .insta-faixa h3 { font-size: 23px; }
   .contas h2 { font-size: 26px; }
   .parte .topo-ajuda, .ajuda-cartoes, .parc .box { grid-template-columns: 1fr; }
   .cartao { padding: 22px; }
