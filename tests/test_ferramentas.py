@@ -140,6 +140,26 @@ class VideoComLocalizacao(unittest.TestCase):
             video.write_bytes(b"\x00\x00\x00\x18ftypisom" + b"\x00" * 64)
             self.assertFalse(checar_site.video_com_localizacao(video))
 
+    def test_ignora_xyz_por_acaso_nos_dados_de_midia(self):
+        # No vídeo comprimido (átomo mdat) os bytes ©xyz podem aparecer por acaso (aconteceu em leidy.mp4).
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v.mp4"
+            video.write_bytes(atomo(b"ftyp", b"isom" + b"\x00" * 4) + atomo(b"moov", b"\x00" * 32)
+                              + atomo(b"mdat", b"\x13\x37" * 50 + b"\xa9xyz" + b"\x42" * 50))
+            self.assertFalse(checar_site.video_com_localizacao(video))
+
+    def test_detecta_xyz_nos_metadados_mesmo_com_dados_de_midia(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v.mp4"
+            video.write_bytes(atomo(b"ftyp", b"isom" + b"\x00" * 4) + atomo(b"mdat", b"\x13\x37" * 50)
+                              + atomo(b"moov", atomo(b"udta", atomo(b"\xa9xyz", b"+23.5-046.6/"))))
+            self.assertTrue(checar_site.video_com_localizacao(video))
+
+
+def atomo(tipo, conteudo):
+    """Átomo MP4/QuickTime: tamanho (4 bytes), tipo (4 bytes) e conteúdo."""
+    return struct.pack(">I", 8 + len(conteudo)) + tipo + conteudo
+
 
 if __name__ == "__main__":
     unittest.main()

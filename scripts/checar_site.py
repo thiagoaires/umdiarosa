@@ -108,9 +108,35 @@ def tem_exif(caminho):
 
 
 def video_com_localizacao(caminho):
-    """True se o vídeo guarda a localização de onde foi gravado (iPhone: ISO6709; QuickTime: átomo ©xyz)."""
+    """True se o vídeo guarda a localização de onde foi gravado (iPhone: ISO6709; QuickTime: átomo ©xyz).
+
+    Procura fora dos dados de mídia (átomos mdat): no vídeo comprimido os bytes ©xyz
+    podem aparecer por acaso, sem ser localização.
+    """
     dados = caminho.read_bytes()
-    return b"ISO6709" in dados or b"\xa9xyz" in dados
+    return any(marca in trecho for trecho in fora_de_mdat(dados) for marca in (b"ISO6709", b"\xa9xyz"))
+
+
+def fora_de_mdat(dados):
+    """Trechos do arquivo MP4/QuickTime fora dos átomos mdat de nível superior.
+
+    Se a estrutura não for a esperada, devolve o resto do arquivo inteiro (na dúvida, procura em tudo).
+    """
+    i = 0
+    while i + 8 <= len(dados):
+        tamanho = int.from_bytes(dados[i:i + 4], "big")
+        cabecalho = 8
+        if tamanho == 1 and i + 16 <= len(dados):
+            tamanho, cabecalho = int.from_bytes(dados[i + 8:i + 16], "big"), 16
+        elif tamanho == 0:
+            tamanho = len(dados) - i
+        if tamanho < cabecalho or i + tamanho > len(dados):
+            yield dados[i:]
+            return
+        if dados[i + 4:i + 8] != b"mdat":
+            yield dados[i:i + tamanho]
+        i += tamanho
+    yield dados[i:]
 
 
 def eh_externo(url):
